@@ -1,7 +1,11 @@
 {
-  "MainPage": {
+  "HomePage": {
     "button": "button",
     "inputPlaceholder": "sample input",
     "headerTitle": "Home Page"
+  },
+  "LocaleLayout": {
+    "title": "Rest Client App",
+    "description": "Created by frontendziki band"
   }
 }

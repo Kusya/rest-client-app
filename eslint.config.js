@@ -41,6 +41,7 @@ export default tseslint.config(
       ...react.configs.recommended.rules,
       ...react.configs['jsx-runtime'].rules,
       ...next.configs['core-web-vitals'].rules,
+      'react-refresh/only-export-components': 'off',
     },
     settings: {
       react: {

@@ -20,7 +20,6 @@
 **Issue**:
 _Link to the relevant Trello ticket._
 
-
 **Description**:
 _Please provide a description of the changes in this Pull Request. Include screenshots or GIFs if applicable. The description should clearly explain the purpose of this PR._
 

@@ -4,6 +4,8 @@ import { hasLocale, Locale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
 import { notFound } from 'next/navigation';
+import Footer from '../components/Footer';
+import Header from '../components/Header';
 
 type LocalLayoutProps = {
   children: React.ReactNode;
@@ -56,7 +58,13 @@ export default async function LocalLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider>
+          <div id="root">
+            <Header />
+            <main>{children}</main>
+            <Footer />
+          </div>
+        </NextIntlClientProvider>
       </body>
     </html>
   );

@@ -2,7 +2,8 @@
   "HomePage": {
     "button": "button",
     "inputPlaceholder": "sample input",
-    "headerTitle": "Home Page"
+    "headerTitle": "Home Page",
+    "footerSign": "Created by © frontendziki"
   },
   "LocaleLayout": {
     "title": "Rest Client App",

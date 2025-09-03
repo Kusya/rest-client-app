@@ -3,10 +3,15 @@
     "button": "Кнопка",
     "inputPlaceholder": "Введите текст",
     "headerTitle": "Главная страница",
-    "footerSign": "Скрафчено © frontendziki"
+    "footerSign": "Скрафчено © frontendziki",
+    "notFoundPage": "на страницу 404"
   },
   "LocaleLayout": {
     "title": "Приложение Rest Client",
     "description": "Создано командой frontendziki"
+  },
+  "PageNotFound": {
+    "title": "404: Страница не найдена",
+    "goToHomeButton": "Вернуться на главную"
   }
 }

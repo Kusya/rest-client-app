@@ -1,3 +1,4 @@
+import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
 
 export default function MainContent() {
@@ -6,6 +7,7 @@ export default function MainContent() {
   return (
     <main>
       <button>{t('button')}</button>
+      <Link href="/notFoundPage">{t('notFoundPage')}</Link>
       {/* UnAuthorized
                                                       |
 |   +--------------------------------------------+   |

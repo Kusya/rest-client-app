@@ -3,10 +3,15 @@
     "button": "button",
     "inputPlaceholder": "sample input",
     "headerTitle": "Home Page",
-    "footerSign": "Created by © frontendziki"
+    "footerSign": "Created by © frontendziki",
+    "notFoundPage": "to Page 404"
   },
   "LocaleLayout": {
     "title": "Rest Client App",
     "description": "Created by frontendziki band"
+  },
+  "PageNotFound": {
+    "title": "404: Page not found",
+    "goToHomeButton": "Go to Home page"
   }
 }

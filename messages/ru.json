@@ -2,7 +2,8 @@
   "HomePage": {
     "button": "Кнопка",
     "inputPlaceholder": "Введите текст",
-    "headerTitle": "Главная страница"
+    "headerTitle": "Главная страница",
+    "footerSign": "Скрафчено © frontendziki"
   },
   "LocaleLayout": {
     "title": "Приложение Rest Client",

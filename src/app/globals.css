@@ -123,6 +123,13 @@ button {
   border: 1px #f5822f solid;
   color: white;
   padding: 5px;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover {
+    background: var(--chart-1);
+    transition: all 0.2s;
+  }
 }
 
 @media (prefers-color-scheme: light) {

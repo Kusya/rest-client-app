@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 import { use } from 'react';
+import Header from '../components/Header';
 
 export default function HomePage({ params }: PageProps<'/[locale]'>) {
   const { locale } = use(params);
@@ -11,7 +12,7 @@ export default function HomePage({ params }: PageProps<'/[locale]'>) {
 
   return (
     <div id="root">
-      <header>{t('headerTitle')}</header>
+      <Header />
       <main>
         <button>{t('button')}</button>
       </main>

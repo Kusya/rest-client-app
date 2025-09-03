@@ -1,0 +1,11 @@
+{
+  "HomePage": {
+    "button": "Кнопка",
+    "inputPlaceholder": "Введите текст",
+    "headerTitle": "Главная страница"
+  },
+  "LocaleLayout": {
+    "title": "Приложение Rest Client",
+    "description": "Создано командой frontendziki"
+  }
+}

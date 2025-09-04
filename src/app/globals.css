@@ -132,6 +132,12 @@ button {
   }
 }
 
+a {
+  text-decoration: underline;
+  text-decoration-thickness: 0.5px;
+  text-underline-offset: 4px; 
+}
+
 @media (prefers-color-scheme: light) {
   :root {
     color: var(--foreground);

@@ -3,7 +3,6 @@
     "button": "button",
     "inputPlaceholder": "sample input",
     "headerTitle": "Home Page",
-    "footerSign": "Created by © frontendziki",
     "notFoundPage": "to Page 404"
   },
   "LocaleLayout": {
@@ -13,5 +12,9 @@
   "PageNotFound": {
     "title": "Page not found",
     "goToHomeButton": "Go back Home page"
+  },
+  "Footer": {
+    "footerSign": "Created by © 2025 frontendziki",
+    "githubDescription": "authors: "
   }
 }

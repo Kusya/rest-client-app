@@ -1,19 +1,21 @@
+'use client';
+
 import { useEffect, useRef } from 'react';
-import { createPortal } from 'react-dom';
 import type { ReactNode, KeyboardEvent } from 'react';
 
+import ModalPortal from '@/components/ModalPortal';
 import { XMark } from '@/components/svgs';
 
 import { getFocusable } from '@/utils/getFocusable';
 
 export interface SharedModalProps {
   isOpen: boolean;
-  handleClose: () => void;
+  handleClose?: () => void;
   title?: string;
   children: ReactNode;
 }
 
-export const SharedModal = ({
+export const SharedModalOverlay = ({
   isOpen,
   handleClose,
   title,
@@ -33,7 +35,7 @@ export const SharedModal = ({
   if (!isOpen) return null;
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === 'Escape') {
+    if (handleClose && event.key === 'Escape') {
       handleClose();
     }
 
@@ -63,36 +65,43 @@ export const SharedModal = ({
     }
   };
 
-  const modal = (
-    <div
-      ref={modalRef}
-      tabIndex={-1}
-      onClick={handleClose}
-      onKeyDown={handleKeyDown}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70"
-    >
+  return (
+    <ModalPortal>
       <div
-        ref={contentRef}
-        onClick={(e) => e.stopPropagation()}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="modal-title"
-        className="bg-popover-foreground relative mx-2 max-h-[80%] w-full max-w-3xl overflow-y-scroll border-2 p-4"
+        ref={modalRef}
+        tabIndex={-1}
+        onClick={handleClose}
+        onKeyDown={handleKeyDown}
+        className="fixed inset-0 z-50 flex items-center justify-center bg-black/70"
       >
-        <button
-          role="button"
-          aria-label="Close modal"
-          onClick={handleClose}
-          className="absolute top-1 right-1"
+        <div
+          ref={contentRef}
+          onClick={(e) => e.stopPropagation()}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="modal-title"
+          className="bg-popover-foreground relative mx-2 max-h-[80%] w-fit max-w-3xl overflow-scroll border-2 p-4"
         >
-          <XMark className="h-4 w-4 stroke-white" />
-        </button>
+          {handleClose && (
+            <button
+              type="button"
+              aria-label="Close modal"
+              onClick={handleClose}
+              className="absolute top-1 right-1"
+            >
+              <XMark className="h-4 w-4 stroke-white" />
+            </button>
+          )}
 
-        {title && <h2 id="modal-title">{title}</h2>}
-        <div>{children}</div>
+          {title && (
+            <h2 id="modal-title" className="mb-2 text-2xl">
+              {title}
+            </h2>
+          )}
+
+          {children}
+        </div>
       </div>
-    </div>
+    </ModalPortal>
   );
-
-  return createPortal(modal, document.body);
 };

@@ -1,24 +1,28 @@
 'use client';
 
-import { useState } from 'react';
-import LocaleSwitcher from './LocaleSwitcher';
+import { useTranslations } from 'next-intl';
+import { Link } from '@/i18n/navigation';
 
-import { SharedModal } from '@/components/SharedModal';
+import LocaleSwitcher from './LocaleSwitcher';
 import HeaderLogo from './HeaderLogo';
 
 export default function Header() {
-  const [isOpen, setIsOpen] = useState(false);
+  const t = useTranslations('HomePage');
 
   return (
     <header className="flex items-center gap-10 px-5 py-2">
       <HeaderLogo />
-      <div>
-        <button onClick={() => setIsOpen((prev) => !prev)}>Open Modal</button>
-      </div>
       <LocaleSwitcher />
-      <SharedModal isOpen={isOpen} handleClose={() => setIsOpen(false)}>
-        Shared Modal Component
-      </SharedModal>
+      <div>
+        <nav className="flex gap-2">
+          <Link href="/sign-in" className="rounded border px-3 py-1">
+            Sign In
+          </Link>
+          <Link href="/sign-up" className="rounded border px-3 py-1">
+            Sign Up
+          </Link>
+        </nav>
+      </div>
     </header>
   );
 }

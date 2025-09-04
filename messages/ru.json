@@ -11,7 +11,7 @@
     "description": "Создано командой frontendziki"
   },
   "PageNotFound": {
-    "title": "404: Страница не найдена",
-    "goToHomeButton": "Вернуться на главную"
+    "title": "Страница не найдена",
+    "goToHomeButton": "Вернуться на главную страницу"
   }
 }

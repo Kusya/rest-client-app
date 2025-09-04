@@ -1,18 +1,17 @@
 'use client';
 
 import { useState } from 'react';
-import { useTranslations } from 'next-intl';
 import LocaleSwitcher from './LocaleSwitcher';
 
 import { SharedModal } from '@/components/SharedModal';
+import HeaderLogo from './HeaderLogo';
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
-  const t = useTranslations('HomePage');
 
   return (
-    <header>
-      <h2>{t('headerTitle')}</h2>
+    <header className="flex items-center gap-10 px-5 py-2">
+      <HeaderLogo />
       <div>
         <button onClick={() => setIsOpen((prev) => !prev)}>Open Modal</button>
       </div>

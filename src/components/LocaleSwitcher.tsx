@@ -2,7 +2,7 @@ import { useLocale } from 'next-intl';
 import LocaleSwitcherSelect from './LocaleSwitcherSelect';
 import { routing } from '@/i18n/routing';
 
-export default function LocaleSwitcher() {
+const LocaleSwitcher = () => {
   const locale = useLocale();
 
   return (
@@ -14,4 +14,6 @@ export default function LocaleSwitcher() {
       ))}
     </LocaleSwitcherSelect>
   );
-}
+};
+
+export default LocaleSwitcher;

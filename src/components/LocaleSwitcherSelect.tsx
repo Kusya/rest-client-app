@@ -1,7 +1,6 @@
 'use client';
 
 import { usePathname, useRouter } from '@/i18n/navigation';
-import { useParams } from 'next/navigation';
 import { ChangeEvent, ReactNode, startTransition } from 'react';
 
 interface LocaleSwitcherSelectProps {
@@ -9,12 +8,12 @@ interface LocaleSwitcherSelectProps {
   defaultValue: string;
 }
 
-export default function LocaleSwitcherSelect(props: LocaleSwitcherSelectProps) {
-  const { defaultValue, children } = props;
+const LocaleSwitcherSelect = ({
+  defaultValue,
+  children,
+}: LocaleSwitcherSelectProps) => {
   const pathname = usePathname();
-  const params = useParams();
   const router = useRouter();
-  console.log(params);
 
   const handleChangeLocale = (e: ChangeEvent<HTMLSelectElement>) => {
     const nextLocale = e.currentTarget.value;
@@ -30,9 +29,12 @@ export default function LocaleSwitcherSelect(props: LocaleSwitcherSelectProps) {
         onChange={handleChangeLocale}
         name="locale"
         id="locale"
+        aria-label="change locale"
       >
         {children}
       </select>
     </label>
   );
-}
+};
+
+export default LocaleSwitcherSelect;

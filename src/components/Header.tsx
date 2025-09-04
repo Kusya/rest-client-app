@@ -1,24 +1,22 @@
-'use client';
-
-import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-
-import { SharedModal } from '@/components/SharedModal';
+import { Link } from '@/i18n/navigation';
 
 export default function Header() {
-  const [isOpen, setIsOpen] = useState(false);
   const t = useTranslations('HomePage');
 
   return (
     <header>
       <h2>{t('headerTitle')}</h2>
       <div>
-        <button onClick={() => setIsOpen((prev) => !prev)}>Open Modal</button>
+        <nav className="flex gap-2">
+          <Link href="/sign-in" className="rounded border px-3 py-1">
+            Sign In
+          </Link>
+          <Link href="/sign-up" className="rounded border px-3 py-1">
+            Sign Up
+          </Link>
+        </nav>
       </div>
-
-      <SharedModal isOpen={isOpen} handleClose={() => setIsOpen(false)}>
-        Shared Modal Component
-      </SharedModal>
     </header>
   );
 }

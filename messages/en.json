@@ -8,5 +8,42 @@
   "LocaleLayout": {
     "title": "Rest Client App",
     "description": "Created by frontendziki band"
+  },
+  "SignInForm": {
+    "formTitle": "Sign In",
+    "emailLabel": "Email",
+    "emailPlaceholder": "name@example.com",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "errors": {
+      "invalidEmail": "Invalid email",
+      "requiredEmail": "Email is required",
+      "requiredPassword": "Password is required"
+    }
+  },
+  "SignUpForm": {
+    "formTitle": "Sign Up",
+    "nameLabel": "Name",
+    "namePlaceholder": "Enter your name",
+    "emailLabel": "Email",
+    "emailPlaceholder": "name@example.com",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "passwordConfirmationLabel": "Confirm Password",
+    "passwordConfirmationPlaceholder": "Confirm your password",
+    "errors": {
+      "requiredName": "Name is required",
+      "capitalizeFirstLetter": "Name must start with an uppercase letter",
+      "invalidEmail": "Invalid email",
+      "requiredEmail": "Email is required",
+      "requiredPassword": "Password is required",
+      "min8": "Password must be at least 8 characters",
+      "letter": "At least one letter",
+      "upper": "At least one uppercase letter",
+      "digit": "At least one digit",
+      "special": "At least one special character",
+      "requiredPasswordConfirmation": "Confirm your password",
+      "passwordsMatch": "Passwords must match"
+    }
   }
 }

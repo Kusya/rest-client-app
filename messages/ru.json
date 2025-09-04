@@ -8,5 +8,42 @@
   "LocaleLayout": {
     "title": "Приложение Rest Client",
     "description": "Создано командой frontendziki"
+  },
+  "SignInForm": {
+    "formTitle": "Войти",
+    "emailLabel": "Эл. почта",
+    "emailPlaceholder": "name@example.com",
+    "passwordLabel": "Пароль",
+    "passwordPlaceholder": "Введите ваш пароль",
+    "errors": {
+      "invalidEmail": "Некорректный email",
+      "requiredEmail": "Введите email",
+      "requiredPassword": "Введите пароль"
+    }
+  },
+  "SignUpForm": {
+    "formTitle": "Зарегистрироваться",
+    "nameLabel": "Имя",
+    "namePlaceholder": "Введите ваше имя",
+    "emailLabel": "Эл. почта",
+    "emailPlaceholder": "name@example.com",
+    "passwordLabel": "Пароль",
+    "passwordPlaceholder": "Введите ваш пароль",
+    "passwordConfirmationLabel": "Подтверждение пароля",
+    "passwordConfirmationPlaceholder": "Подтвердите пароль",
+    "errors": {
+      "requiredName": "Введите имя",
+      "capitalizeFirstLetter": "Имя должно начинаться с заглавной буквы",
+      "invalidEmail": "Некорректный email",
+      "requiredEmail": "Введите email",
+      "requiredPassword": "Введите пароль",
+      "min8": "Не менее 8 символов",
+      "letter": "Нужна хотя бы одна буква",
+      "upper": "Нужна хотя бы одна заглавная буква",
+      "digit": "Нужна хотя бы одна цифра",
+      "special": "Нужен хотя бы один спецсимвол",
+      "requiredPasswordConfirmation": "Подтвердите пароль",
+      "passwordsMatch": "Пароли должны совпадать"
+    }
   }
 }

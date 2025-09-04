@@ -126,6 +126,10 @@ button {
   cursor: pointer;
   transition: all 0.2s;
 
+  &:disabled {
+    background: var(--muted);
+  }
+
   &:hover {
     background: var(--chart-1);
     transition: all 0.2s;

@@ -94,7 +94,7 @@ export const SharedModalOverlay = ({
           )}
 
           {title && (
-            <h2 id="modal-title" className="mb-2 text-2xl">
+            <h2 id="modal-title" className="mb-3 text-2xl">
               {title}
             </h2>
           )}

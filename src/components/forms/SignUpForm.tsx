@@ -4,6 +4,7 @@ import { useMemo } from 'react';
 import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
+import { Link } from '@/i18n/navigation';
 
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
@@ -30,7 +31,7 @@ export const SignUpForm = () => {
 
   return (
     <div className="w-md">
-      <form onSubmit={onSubmit}>
+      <form onSubmit={onSubmit} className="mb-3">
         <div className="my-2 h-20">
           <Label htmlFor="name" className="mb-1">
             {t('nameLabel')}
@@ -94,10 +95,19 @@ export const SignUpForm = () => {
           )}
         </div>
 
-        <button disabled={!isValid} type="submit">
-          Submit
-        </button>
+        <div className="flex justify-center">
+          <button disabled={!isValid} type="submit">
+            {t('submitButtonTitle')}
+          </button>
+        </div>
       </form>
+
+      <p className="text-center text-sm">
+        {t('haveAccount')}{' '}
+        <Link href="/sign-in" className="font-bold">
+          {t('signIn')}
+        </Link>
+      </p>
     </div>
   );
 };

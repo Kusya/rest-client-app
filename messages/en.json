@@ -3,7 +3,9 @@
     "button": "button",
     "inputPlaceholder": "sample input",
     "headerTitle": "Home Page",
-    "notFoundPage": "to Page 404"
+    "notFoundPage": "to Page 404",
+    "signInLink": "Sign In",
+    "signUpLink": "Sign Up"
   },
   "LocaleLayout": {
     "title": "Rest Client App",
@@ -19,6 +21,7 @@
   },
   "SignInForm": {
     "formTitle": "Sign In",
+    "submitButtonTitle": "Sign In",
     "emailLabel": "Email",
     "emailPlaceholder": "name@example.com",
     "passwordLabel": "Password",
@@ -27,10 +30,13 @@
       "invalidEmail": "Invalid email",
       "requiredEmail": "Email is required",
       "requiredPassword": "Password is required"
-    }
+    },
+    "dontHaveAccount": "Don't have an account?",
+    "signUp": "Sign up"
   },
   "SignUpForm": {
     "formTitle": "Sign Up",
+    "submitButtonTitle": "Sign Up",
     "nameLabel": "Name",
     "namePlaceholder": "Enter your name",
     "emailLabel": "Email",
@@ -52,6 +58,8 @@
       "special": "At least one special character",
       "requiredPasswordConfirmation": "Confirm your password",
       "passwordsMatch": "Passwords must match"
-    }
+    },
+    "haveAccount": "Already have an account?",
+    "signIn": "Sign in"
   }
 }

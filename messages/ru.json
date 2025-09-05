@@ -4,7 +4,9 @@
     "inputPlaceholder": "Введите текст",
     "headerTitle": "Главная страница",
     "footerSign": "Скрафчено © frontendziki",
-    "notFoundPage": "на страницу 404"
+    "notFoundPage": "на страницу 404",
+    "signInLink": "Войти",
+    "signUpLink": "Зарегистрироваться"
   },
   "LocaleLayout": {
     "title": "Приложение Rest Client",
@@ -20,6 +22,7 @@
   },
   "SignInForm": {
     "formTitle": "Войти",
+    "submitButtonTitle": "Войти",
     "emailLabel": "Эл. почта",
     "emailPlaceholder": "name@example.com",
     "passwordLabel": "Пароль",
@@ -28,16 +31,19 @@
       "invalidEmail": "Некорректный email",
       "requiredEmail": "Введите email",
       "requiredPassword": "Введите пароль"
-    }
+    },
+    "dontHaveAccount": "Нет аккаунта?",
+    "signUp": "Зарегистрироваться"
   },
   "SignUpForm": {
     "formTitle": "Зарегистрироваться",
+    "submitButtonTitle": "Зарегистрироваться",
     "nameLabel": "Имя",
     "namePlaceholder": "Введите ваше имя",
     "emailLabel": "Эл. почта",
     "emailPlaceholder": "name@example.com",
     "passwordLabel": "Пароль",
-    "passwordPlaceholder": "Введите ваш пароль",
+    "passwordPlaceholder": "Придумайте пароль",
     "passwordConfirmationLabel": "Подтверждение пароля",
     "passwordConfirmationPlaceholder": "Подтвердите пароль",
     "errors": {
@@ -53,6 +59,8 @@
       "special": "Нужен хотя бы один спецсимвол",
       "requiredPasswordConfirmation": "Подтвердите пароль",
       "passwordsMatch": "Пароли должны совпадать"
-    }
+    },
+    "haveAccount": "Уже есть аккаунт?",
+    "signIn": "Войти"
   }
 }

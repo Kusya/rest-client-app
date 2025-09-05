@@ -2,6 +2,8 @@ import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 
+import { ROUTES } from '@/config/routes';
+
 const NotFoundPage = () => {
   const t = useTranslations('PageNotFound');
 
@@ -20,7 +22,7 @@ const NotFoundPage = () => {
         <h2 className="text-4xl font-bold uppercase">{t('title')}</h2>
         <Link
           aria-label="to home page"
-          href="/"
+          href={ROUTES.home}
         >{`${t('goToHomeButton')}`}</Link>
       </div>
     </div>

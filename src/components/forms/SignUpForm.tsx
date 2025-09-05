@@ -9,6 +9,7 @@ import { Link } from '@/i18n/navigation';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { signUpSchema } from '@/schemas/signUp';
+import { ROUTES } from '@/config/routes';
 
 import type { SignUpFormType } from '@/schemas/signUp';
 
@@ -104,7 +105,7 @@ export const SignUpForm = () => {
 
       <p className="text-center text-sm">
         {t('haveAccount')}{' '}
-        <Link href="/sign-in" className="font-bold">
+        <Link href={ROUTES.signIn} className="font-bold">
           {t('signIn')}
         </Link>
       </p>

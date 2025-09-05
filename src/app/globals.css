@@ -132,10 +132,8 @@ button {
   }
 }
 
-a {
-  text-decoration: underline;
-  text-decoration-thickness: 0.5px;
-  text-underline-offset: 4px;
+a { 
+  @apply underline decoration-[0.5px] underline-offset-4
 }
 
 @media (prefers-color-scheme: light) {

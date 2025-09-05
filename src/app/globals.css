@@ -132,8 +132,16 @@ button {
   }
 }
 
-a { 
-  @apply underline decoration-[0.5px] underline-offset-4
+a {
+  @apply underline decoration-[0.5px] underline-offset-4;
+}
+
+.no-hover-text:hover {
+  @apply text-inherit;
+}
+
+.no-link-decoration {
+  @apply no-underline;
 }
 
 @media (prefers-color-scheme: light) {

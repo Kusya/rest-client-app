@@ -5,6 +5,7 @@ import { Link } from '@/i18n/navigation';
 
 import LocaleSwitcher from './LocaleSwitcher';
 import HeaderLogo from './HeaderLogo';
+import { ROUTES } from '@/config/routes';
 
 export default function Header() {
   const t = useTranslations('HomePage');
@@ -17,10 +18,10 @@ export default function Header() {
         <LocaleSwitcher />
         <div>
           <nav className="flex gap-2">
-            <Link href="/sign-in" className="rounded border px-3 py-1">
+            <Link href={ROUTES.signIn} className="rounded border px-3 py-1">
               {t('signInLink')}
             </Link>
-            <Link href="/sign-up" className="rounded border px-3 py-1">
+            <Link href={ROUTES.signUp} className="rounded border px-3 py-1">
               {t('signUpLink')}
             </Link>
           </nav>

@@ -1,11 +1,13 @@
 import { Link } from '@/i18n/navigation';
 import Image from 'next/image';
 
+import { ROUTES } from '@/config/routes';
+
 const HeaderLogo = () => {
   return (
     <Link
       className="no-hover-text no-link-decoration flex items-center gap-3"
-      href={'/'}
+      href={ROUTES.home}
     >
       <Image
         src="/dziki-logo.png"

@@ -3,7 +3,9 @@
     "button": "button",
     "inputPlaceholder": "sample input",
     "headerTitle": "Home Page",
-    "notFoundPage": "to Page 404"
+    "notFoundPage": "to Page 404",
+    "signInLink": "Sign In",
+    "signUpLink": "Sign Up"
   },
   "LocaleLayout": {
     "title": "Rest Client App",
@@ -16,5 +18,48 @@
   "Footer": {
     "footerSign": "Created by © 2025 frontendziki",
     "githubDescription": "authors: "
+  },
+  "SignInForm": {
+    "formTitle": "Sign In",
+    "submitButtonTitle": "Sign In",
+    "emailLabel": "Email",
+    "emailPlaceholder": "name@example.com",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "errors": {
+      "invalidEmail": "Invalid email",
+      "requiredEmail": "Email is required",
+      "requiredPassword": "Password is required"
+    },
+    "dontHaveAccount": "Don't have an account?",
+    "signUp": "Sign up"
+  },
+  "SignUpForm": {
+    "formTitle": "Sign Up",
+    "submitButtonTitle": "Sign Up",
+    "nameLabel": "Name",
+    "namePlaceholder": "Enter your name",
+    "emailLabel": "Email",
+    "emailPlaceholder": "name@example.com",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "passwordConfirmationLabel": "Confirm Password",
+    "passwordConfirmationPlaceholder": "Confirm your password",
+    "errors": {
+      "requiredName": "Name is required",
+      "capitalizeFirstLetter": "Name must start with an uppercase letter",
+      "invalidEmail": "Invalid email",
+      "requiredEmail": "Email is required",
+      "requiredPassword": "Password is required",
+      "min8": "Password must be at least 8 characters",
+      "letter": "At least one letter",
+      "upper": "At least one uppercase letter",
+      "digit": "At least one digit",
+      "special": "At least one special character",
+      "requiredPasswordConfirmation": "Confirm your password",
+      "passwordsMatch": "Passwords must match"
+    },
+    "haveAccount": "Already have an account?",
+    "signIn": "Sign in"
   }
 }

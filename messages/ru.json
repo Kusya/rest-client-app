@@ -13,5 +13,9 @@
   "PageNotFound": {
     "title": "Страница не найдена",
     "goToHomeButton": "Вернуться на главную страницу"
+  },
+  "Footer": {
+    "footerSign": "Скрафчено © 2025 frontendziki",
+    "githubDescription": "авторов: "
   }
 }

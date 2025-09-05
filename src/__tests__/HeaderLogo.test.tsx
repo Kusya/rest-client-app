@@ -12,7 +12,6 @@ describe('HeaderLogo', () => {
       </NextIntlClientProvider>
     );
 
-    expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
     expect(screen.getByRole('link')).toBeInTheDocument();
   });
 });

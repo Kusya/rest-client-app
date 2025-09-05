@@ -11,6 +11,7 @@ const HeaderLogo = () => {
         src="/dziki-logo.png"
         width={60}
         height={66}
+        priority={true}
         alt="dziki rest client"
       />
       <div className="flex flex-col items-center justify-between uppercase">

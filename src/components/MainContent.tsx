@@ -2,13 +2,14 @@ import { ROUTES } from '@/config/routes';
 import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
+import AboutTeam from './AboutTeam';
 
-export default function MainContent() {
+function MainContent() {
   const t = useTranslations('MainPage');
 
   return (
     <div className="flex w-full flex-col items-center">
-      <div className="flex w-full justify-between bg-[url('/bg-welcome.svg')] bg-cover bg-center bg-no-repeat px-25 py-10">
+      <section className="flex w-full justify-between bg-[url('/bg-welcome.svg')] bg-cover bg-center bg-no-repeat px-25 py-10">
         <div className="flex flex-col gap-10">
           <h1 className="accent-word max-w-2xl text-6xl leading-tight font-bold">
             {t.rich('welcomeHeading', {
@@ -36,7 +37,10 @@ export default function MainContent() {
           src="/image/main-page.png"
           alt="Main page welcome image"
         />
-      </div>
+      </section>
+      <AboutTeam />
     </div>
   );
 }
+
+export default MainContent;

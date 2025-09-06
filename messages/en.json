@@ -62,5 +62,29 @@
     },
     "haveAccount": "Already have an account?",
     "signIn": "Sign in"
+  },
+  "AboutTeam": {
+    "title": "About team",
+    "mikalai": {
+    "name": "Mikalai Alikhnovich",
+    "position": "Frontend developer",
+    "src": "/image/mikalai-avatar.png",
+    "github": "https://github.com/nickoff",
+    "bio": "Mikalai is a frontend developer from Belarus with a solid technical foundation and a strong commitment to continuous growth. He has successfully completed multiple training programs, consistently ranking among the top participants. Known for excellent communication skills, team collaboration, and leadership qualities, he brings responsibility and initiative to every project."
+    },
+    "kusya": {
+      "name": "Veranika Dzemiantsei",
+      "position": "TL/Frontend developer",
+      "src": "/image/tl-avatar.png",
+      "github": "https://github.com/Kusya",
+      "bio": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enimad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt culpa qui officia deserunt mollit anim id est laborum."
+    },
+    "irene": {
+      "name": "Iryna Baiko",
+      "position": "Frontend developer",
+      "src": "/image/avatar.png",
+      "github": "https://github.com/irinaboiko",
+      "bio": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enimad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt culpa qui officia deserunt mollit anim id est laborum."
+    }
   }
 }

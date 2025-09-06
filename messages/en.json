@@ -66,11 +66,11 @@
   "AboutTeam": {
     "title": "About team",
     "mikalai": {
-    "name": "Mikalai Alikhnovich",
-    "position": "Frontend developer",
-    "src": "/image/mikalai-avatar.png",
-    "github": "https://github.com/nickoff",
-    "bio": "Mikalai is a frontend developer from Belarus with a solid technical foundation and a strong commitment to continuous growth. He has successfully completed multiple training programs, consistently ranking among the top participants. Known for excellent communication skills, team collaboration, and leadership qualities, he brings responsibility and initiative to every project."
+      "name": "Mikalai Alikhnovich",
+      "position": "Frontend developer",
+      "src": "/image/mikalai-avatar.png",
+      "github": "https://github.com/nickoff",
+      "bio": "Mikalai is a frontend developer from Belarus with a solid technical foundation and a strong commitment to continuous growth. He has successfully completed multiple training programs, consistently ranking among the top participants. Known for excellent communication skills, team collaboration, and leadership qualities, he brings responsibility and initiative to every project."
     },
     "kusya": {
       "name": "Veranika Dzemiantsei",

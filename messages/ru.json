@@ -1,12 +1,13 @@
 {
-  "HomePage": {
+  "MainPage": {
     "button": "Кнопка",
     "inputPlaceholder": "Введите текст",
     "headerTitle": "Главная страница",
     "footerSign": "Скрафчено © frontendziki",
     "notFoundPage": "на страницу 404",
     "signInLink": "Войти",
-    "signUpLink": "Зарегистрироваться"
+    "signUpLink": "Зарегистрироваться",
+    "welcomeHeading": "Добро пожаловать в <span>DZIKI</span> REST клиент!"
   },
   "LocaleLayout": {
     "title": "Приложение Rest Client",

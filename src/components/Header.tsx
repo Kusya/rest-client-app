@@ -8,7 +8,7 @@ import HeaderLogo from './HeaderLogo';
 import { ROUTES } from '@/config/routes';
 
 export default function Header() {
-  const t = useTranslations('HomePage');
+  const t = useTranslations('MainPage');
 
   return (
     <header className="flex items-center justify-between gap-10 px-5 py-2">

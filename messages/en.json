@@ -1,11 +1,12 @@
 {
-  "HomePage": {
+  "MainPage": {
     "button": "button",
     "inputPlaceholder": "sample input",
     "headerTitle": "Home Page",
     "notFoundPage": "to Page 404",
     "signInLink": "Sign In",
-    "signUpLink": "Sign Up"
+    "signUpLink": "Sign Up",
+    "welcomeHeading": "Welcome to <span>DZIKI</span> REST client!"
   },
   "LocaleLayout": {
     "title": "Rest Client App",

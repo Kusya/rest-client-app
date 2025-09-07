@@ -64,7 +64,7 @@
   --secondary-foreground: #213547;
   --muted: #e5e7eb;
   --muted-foreground: #4b5563;
-  --accent: #f9c751;
+  --accent: #c77b00;
   --accent-foreground: #ffffff;
   --destructive: #e90202;
   --border: #d1d5db;
@@ -96,7 +96,7 @@ button {
 }
 
 button.tab {
-  @apply bg-card border-hidden transition-all duration-300 ease-in-out;
+  @apply bg-card text-card-foreground border-hidden transition-all duration-300 ease-in-out;
   &:disabled {
     @apply bg-menu text-muted-foreground;
   }
@@ -120,13 +120,16 @@ header {
   @apply bg-header-bg;
 }
 
-table,
 input,
 select {
   @apply bg-menu border-line rounded-md border p-1;
   &:hover {
     @apply border-chart-5 transition-all duration-300 ease-in-out;
   }
+}
+
+table {
+  @apply bg-menu;
 }
 
 a {
@@ -148,11 +151,11 @@ a {
     --header-bg: #082d46;
     --line: #5a5a5a;
 
-    --card: #2e2001;
-    --card-line: #3d290d;
-    --card-foreground: #e2e8f0;
-    --menu: #271801;
-    --menu-foreground: #ebc197;
+    --card: #2b2a27;
+    --card-line: #393228;
+    --card-foreground: #efece3;
+    --menu: #1f1c17;
+    --menu-foreground: #ecd9c6;
     --accent: #f9c751;
 
     --muted: #2d2e2e;

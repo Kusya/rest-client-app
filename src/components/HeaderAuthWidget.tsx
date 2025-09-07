@@ -9,12 +9,12 @@ function HeaderAuthWidget({
   isLoggedIn: boolean;
   handleSignOut: () => void;
 }) {
-  const t = useTranslations('HomePage');
+  const t = useTranslations('Header');
 
   return (
     <div>
       {isLoggedIn ? (
-        <button onClick={handleSignOut}>Sign Out</button>
+        <button onClick={handleSignOut}>{t('signOutButton')}</button>
       ) : (
         <nav className="flex gap-2">
           <Link

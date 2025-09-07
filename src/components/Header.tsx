@@ -7,11 +7,13 @@ import LocaleSwitcher from './LocaleSwitcher';
 import HeaderLogo from './HeaderLogo';
 import { ROUTES } from '@/config/routes';
 
-export default function Header() {
+function Header({ scrolled }: { scrolled?: boolean }) {
   const t = useTranslations('HomePage');
 
   return (
-    <header className="flex items-center justify-between gap-10 px-5 py-2">
+    <header
+      className={`fixed top-0 right-0 left-0 z-50 flex items-center justify-between gap-10 px-5 transition-all duration-300 ${scrolled ? 'py-1 shadow-md' : 'p-2'}`}
+    >
       <HeaderLogo />
 
       <div className="flex items-center gap-4">
@@ -30,3 +32,5 @@ export default function Header() {
     </header>
   );
 }
+
+export default Header;

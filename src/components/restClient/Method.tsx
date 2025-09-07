@@ -9,7 +9,7 @@ export const Method = ({ sendMethodUp }: MethodProps) => {
   const methods = METHODS;
 
   return (
-    <div>
+    <div className="p-1">
       <select
         onChange={(e) => {
           sendMethodUp(e.target.value);

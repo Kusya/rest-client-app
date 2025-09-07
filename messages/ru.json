@@ -95,6 +95,7 @@
     }
   },
   "RestFulClient": {
-    "restClient": "Rest Клиент"
+    "restClient": "Rest Клиент",
+    "apiPlaceholder": "введите Api строку"
   }
 }

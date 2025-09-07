@@ -94,6 +94,7 @@
     }
   },
   "RestFulClient": {
-    "restClient": "Rest Client"
+    "restClient": "Rest Client",
+    "apiPlaceholder": "insert Api string"
   }
 }

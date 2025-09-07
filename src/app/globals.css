@@ -86,7 +86,7 @@
 }
 
 button {
-  @apply bg-primary border-primary rounded-md border p-1 text-white transition-all duration-300 ease-in-out;
+  @apply bg-primary border-primary rounded-md border px-3 py-1 text-white transition-all duration-300 ease-in-out;
   &:disabled {
     @apply bg-muted text-muted-foreground;
   }

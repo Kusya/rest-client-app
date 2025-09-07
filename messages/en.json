@@ -96,6 +96,11 @@
   "RestFulClient": {
     "restClient": "Rest Client",
     "apiPlaceholder": "insert Api string",
-    "sendBtn": "Send"
+    "sendBtn": "Send",
+    "headersTitle": "Headers",
+    "headersKey": "Key",
+    "headersValue": "Value",
+    "codeTitle": "Code",
+    "requestBodyTitle": "Body"
   }
 }

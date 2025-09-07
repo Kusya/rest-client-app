@@ -97,6 +97,11 @@
   "RestFulClient": {
     "restClient": "Rest Клиент",
     "apiPlaceholder": "введите Api строку",
-    "sendBtn": "Отправить"
+    "sendBtn": "Отправить",
+    "headersTitle": "Заголовки",
+    "headersKey": "Ключ",
+    "headersValue": "Значение",
+    "codeTitle": "Код",
+    "requestBodyTitle": "Тело"
   }
 }

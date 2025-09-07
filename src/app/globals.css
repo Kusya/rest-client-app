@@ -95,6 +95,19 @@ button {
   }
 }
 
+button.tab {
+  @apply bg-card border-hidden transition-all duration-300 ease-in-out;
+  &:disabled {
+    @apply bg-menu text-muted-foreground;
+  }
+  &:not(:disabled):hover {
+    @apply bg-card text-accent cursor-pointer transition-all duration-300 ease-in-out;
+  }
+}
+button.tab.active {
+  @apply text-accent;
+}
+
 .no-hover-text:hover {
   @apply text-inherit;
 }

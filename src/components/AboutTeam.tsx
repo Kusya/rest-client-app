@@ -44,7 +44,7 @@ function AboutTeam() {
                 height={100}
                 src={member.src}
                 alt="team member avatar"
-                className="rounded-full"
+                className="rounded-full border-4 border-[var(--accent)]"
               />
               <h3 className="text-2xl font-bold text-[var(--accent)]">
                 {member.name}

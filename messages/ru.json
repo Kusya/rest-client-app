@@ -102,6 +102,7 @@
     "headersKey": "Ключ",
     "headersValue": "Значение",
     "codeTitle": "Код",
-    "requestBodyTitle": "Тело"
+    "requestBodyTitle": "Тело",
+    "responseSectionTitle": "Ответ"
   }
 }

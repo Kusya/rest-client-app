@@ -1,7 +1,8 @@
 'use client';
 import { EndpointUrl } from '@/components/restClient/EndpointUrl';
 import { Method } from '@/components/restClient/Method';
-import RequestTabs from '@/components/restClient/RequestTabs';
+import { ResponseSection } from '@/components/restClient/ResponseSection';
+import { RequestTabs } from '@/components/restClient/RequestTabs';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
@@ -20,7 +21,7 @@ export default function Page() {
       <div>{method}</div>
       <RequestTabs />
 
-      {/* <Responce /> */}
+      <ResponseSection />
     </div>
   );
 }

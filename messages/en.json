@@ -101,6 +101,7 @@
     "headersKey": "Key",
     "headersValue": "Value",
     "codeTitle": "Code",
-    "requestBodyTitle": "Body"
+    "requestBodyTitle": "Body",
+    "responseSectionTitle": "Responce"
   }
 }

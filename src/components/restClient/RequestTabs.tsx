@@ -4,7 +4,7 @@ import { BodyEditor } from '@/components/restClient/BodyEditor';
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 
-export default function RequestTabs() {
+export const RequestTabs = () => {
   const t = useTranslations('RestFulClient');
 
   const tabs = [
@@ -37,4 +37,4 @@ export default function RequestTabs() {
       </div>
     </div>
   );
-}
+};

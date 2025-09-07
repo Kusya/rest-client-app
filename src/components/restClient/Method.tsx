@@ -1,4 +1,3 @@
-'use client';
 import { METHODS } from '@/config/methods';
 
 interface MethodProps {

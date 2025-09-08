@@ -1,17 +1,18 @@
-import { useTranslations } from 'next-intl';
 import { ChangeEvent, useState } from 'react';
 
 export const BodyEditor = () => {
-  const t = useTranslations('RestFulClient');
   const [generatedJson, setGeneratedJson] = useState('');
-  const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
+  const handleInputChange = (e: ChangeEvent<HTMLTextAreaElement>) => {
     setGeneratedJson(e.target.value);
   };
 
   return (
-    <div className="p-1">
-      <h1>{t('requestBodyTitle')}</h1>
-      <input value={generatedJson} onChange={handleInputChange}></input>
+    <div className="py-2">
+      <textarea
+        className="box-border w-full max-w-full"
+        value={generatedJson}
+        onChange={handleInputChange}
+      />
     </div>
   );
 };

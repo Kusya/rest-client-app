@@ -121,7 +121,8 @@ header {
 }
 
 input,
-select {
+select,
+textarea {
   @apply bg-menu border-line rounded-md border p-1;
   &:hover {
     @apply border-chart-5 transition-all duration-300 ease-in-out;

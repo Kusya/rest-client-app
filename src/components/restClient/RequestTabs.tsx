@@ -9,8 +9,8 @@ export const RequestTabs = () => {
 
   const tabs = [
     { key: 'HEADERS', value: 'headersTitle' },
-    { key: 'CODE', value: 'codeTitle' },
     { key: 'BODY', value: 'requestBodyTitle' },
+    { key: 'CODE', value: 'codeTitle' },
   ];
   const [activeTab, setActiveTab] = useState<string>('HEADERS');
 
@@ -30,10 +30,10 @@ export const RequestTabs = () => {
         ))}
       </div>
 
-      <div className="bg-card p-1">
+      <div className="bg-card">
         {activeTab === 'HEADERS' && <Headers />}
-        {activeTab === 'CODE' && <GeneratedCode />}
         {activeTab === 'BODY' && <BodyEditor />}
+        {activeTab === 'CODE' && <GeneratedCode />}
       </div>
     </div>
   );

@@ -101,7 +101,7 @@
     "headersTitle": "Заголовки",
     "headersKey": "Ключ",
     "headersValue": "Значение",
-    "codeTitle": "Код",
+    "codeTitle": "Сгенерированный код",
     "requestBodyTitle": "Тело",
     "responseSectionTitle": "Ответ"
   }

@@ -11,11 +11,12 @@ export default function Page() {
 
   return (
     <div>
-      <div className="flex w-full flex-row items-center justify-center">
+      <div className="flex w-full flex-row items-center">
         <Method sendMethodUp={setMethod} />
         <EndpointUrl />
         <button className="mx-1">{t('sendBtn')}</button>
       </div>
+      {/* //todo: next line is a stub. remove if not needed */}
       <div>{method}</div>
       <RequestTabs />
     </div>

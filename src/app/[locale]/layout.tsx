@@ -5,7 +5,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
 import { notFound } from 'next/navigation';
 import Footer from '@/components/Footer';
-import Header from '@/components/Header';
+import HeaderWrapper from '@/components/HeaderWrapper';
 
 type LocalLayoutProps = {
   children: React.ReactNode;
@@ -59,8 +59,8 @@ export default async function LocalLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <NextIntlClientProvider>
-          <div className="flex min-h-[100vh] flex-col" id="root">
-            <Header />
+          <div className="flex min-h-[100vh] flex-col pt-24" id="root">
+            <HeaderWrapper />
             <main className="flex flex-1">{children}</main>
             <Footer />
           </div>

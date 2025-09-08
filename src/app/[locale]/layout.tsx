@@ -61,7 +61,7 @@ export default async function LocalLayout({
         <NextIntlClientProvider>
           <div className="flex min-h-[100vh] flex-col pt-24" id="root">
             <HeaderWrapper />
-            <main className="flex flex-1">{children}</main>
+            <main className="flex-1">{children}</main>
             <Footer />
           </div>
         </NextIntlClientProvider>

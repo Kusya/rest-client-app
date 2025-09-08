@@ -1,0 +1,40 @@
+import { Headers } from '@/components/restClient/Headers';
+import { GeneratedCode } from '@/components/restClient/GeneratedCode';
+import { BodyEditor } from '@/components/restClient/BodyEditor';
+import { useState } from 'react';
+import { useTranslations } from 'next-intl';
+
+export const RequestTabs = () => {
+  const t = useTranslations('RestFulClient');
+
+  const tabs = [
+    { key: 'HEADERS', value: 'headersTitle' },
+    { key: 'BODY', value: 'requestBodyTitle' },
+    { key: 'CODE', value: 'codeTitle' },
+  ];
+  const [activeTab, setActiveTab] = useState<string>('HEADERS');
+
+  return (
+    <div className="w-full p-2">
+      <div className="border-line flex border-b">
+        {tabs.map((tab) => (
+          <button
+            key={tab.key}
+            onClick={() => setActiveTab(tab.key)}
+            className={`tab bg-card px-4 py-2 text-sm font-medium transition-colors duration-200 ${
+              activeTab === tab.key ? 'active' : ''
+            }`}
+          >
+            {t(tab.value)}
+          </button>
+        ))}
+      </div>
+
+      <div className="bg-card">
+        {activeTab === 'HEADERS' && <Headers />}
+        {activeTab === 'BODY' && <BodyEditor />}
+        {activeTab === 'CODE' && <GeneratedCode />}
+      </div>
+    </div>
+  );
+};

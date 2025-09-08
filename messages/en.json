@@ -16,6 +16,11 @@
     "title": "Page not found",
     "goToHomeButton": "Go back Home page"
   },
+  "Header": {
+    "signInLink": "Sign In",
+    "signUpLink": "Sign Up",
+    "signOutButton": "Sign Out"
+  },
   "Footer": {
     "footerSign": "Created by © 2025 frontendziki",
     "githubDescription": "authors: "

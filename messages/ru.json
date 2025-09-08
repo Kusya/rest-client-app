@@ -17,6 +17,11 @@
     "title": "Страница не найдена",
     "goToHomeButton": "Вернуться на главную страницу"
   },
+  "Header": {
+    "signInLink": "Войти",
+    "signUpLink": "Зарегистрироваться",
+    "signOutButton": "Выйти"
+  },
   "Footer": {
     "footerSign": "Скрафчено © 2025 frontendziki",
     "githubDescription": "авторов: "

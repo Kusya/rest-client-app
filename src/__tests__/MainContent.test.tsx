@@ -13,7 +13,7 @@ describe('Main content tests', () => {
         <MainContent />
       </NextIntlClientProvider>
     );
-    expect(screen.getByRole('button', { name: 'button' })).toBeDefined();
+    expect(screen.getByRole('link', { name: 'Sign In' })).toBeDefined();
   });
 
   test('Page', () => {
@@ -22,6 +22,6 @@ describe('Main content tests', () => {
         <MainContent />
       </NextIntlClientProvider>
     );
-    expect(screen.getByRole('button', { name: 'Кнопка' })).toBeDefined();
+    expect(screen.getByRole('link', { name: 'Войти' })).toBeDefined();
   });
 });

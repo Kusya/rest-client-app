@@ -1,34 +1,48 @@
+import { ROUTES } from '@/config/routes';
 import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
+import Image from 'next/image';
+import AboutTeam from './AboutTeam';
 
-export default function MainContent() {
-  const t = useTranslations('HomePage');
+function MainContent() {
+  const t = useTranslations('MainPage');
 
   return (
-    <main>
-      <button>{t('button')}</button>
-      <Link href="/notFoundPage">{t('notFoundPage')}</Link>
-      {/* UnAuthorized
-                                                      |
-|   +--------------------------------------------+   |
-|   |                                            |   |
-|   |                Welcome!                    |   |
-|   |                                            |   |
-|   |           [Sign In] [Sign Up]              |   |
-|   |                                            |   |
-|   +--------------------------------------------+   |
-|                                                    |
-Authorized
-|                                                    |
-|   +--------------------------------------------+   |
-|   |                                            |   |
-|   |         Welcome Back, [Username]!          |   |
-|   |                                            |   |
-|   +--------------------------------------------+   |
-|                                                    |
-|  +--------------------------------------------+    |
-|  |    REST Client | History | Variables       |    |
-|  +--------------------------------------------+    | */}
-    </main>
+    <div className="flex w-full flex-col items-center">
+      <section className="flex w-full justify-between bg-[url('/bg-welcome.svg')] bg-cover bg-center bg-no-repeat px-25 py-10">
+        <div className="flex flex-col gap-10">
+          <h1 className="accent-word max-w-2xl text-6xl leading-tight font-bold">
+            {t.rich('welcomeHeading', {
+              span: (chunk) => (
+                <span className="color-[var(--accent)]">{chunk}</span>
+              ),
+            })}
+          </h1>
+          <div className="flex items-center justify-start gap-7">
+            <Link
+              href={ROUTES.signIn}
+              className="no-link-decoration no-hover-text rounded border border-[var(--primary)] bg-[var(--primary)] px-4 py-2 text-2xl font-bold hover:bg-[var(--chart-1)]"
+            >
+              {t('signInLink')}
+            </Link>
+            <Link
+              href={ROUTES.signUp}
+              className="no-link-decoration rounded border px-4 py-2 text-2xl font-bold"
+            >
+              {t('signUpLink')}
+            </Link>
+          </div>
+        </div>
+        <Image
+          width={426}
+          height={640}
+          src="/image/main-page.png"
+          alt="Main page welcome image"
+        />
+      </section>
+      <AboutTeam />
+    </div>
   );
 }
+
+export default MainContent;

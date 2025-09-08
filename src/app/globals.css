@@ -103,10 +103,6 @@ button {
   @apply no-underline;
 }
 
-.accent-word span {
-  color: var(--accent);
-}
-
 header {
   @apply bg-header-bg;
 }

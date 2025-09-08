@@ -13,7 +13,9 @@ function MainContent() {
         <div className="flex flex-col gap-10">
           <h1 className="accent-word max-w-2xl text-6xl leading-tight font-bold">
             {t.rich('welcomeHeading', {
-              span: (chunk) => <span>{chunk}</span>,
+              span: (chunk) => (
+                <span className="color-[var(--accent)]">{chunk}</span>
+              ),
             })}
           </h1>
           <div className="flex items-center justify-start gap-7">

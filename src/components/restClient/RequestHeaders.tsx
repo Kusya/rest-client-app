@@ -85,6 +85,7 @@ export const RequestHeaders = ({
                 onChange={(e) => setValueHeader(e.target.value)}
               />
               <button
+                type="button"
                 className="w-14 text-sm uppercase"
                 onClick={handleAddButton}
               >

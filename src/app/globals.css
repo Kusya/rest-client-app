@@ -116,6 +116,18 @@ button.tab.active {
   @apply no-underline;
 }
 
+.request-header-input {
+  @apply border-1 border-transparent rounded-none outline-0 focus:border-1
+}
+
+.request-url-input {
+  @apply py-2 px-4 w-full
+}
+
+.request-method-selector {
+  @apply py-2
+}
+
 header {
   @apply bg-header-bg;
 }

@@ -1,11 +1,22 @@
-import { Headers } from '@/components/restClient/Headers';
+import {
+  HeaderRow,
+  RequestHeaders,
+} from '@/components/restClient/RequestHeaders';
 import { GeneratedCode } from '@/components/restClient/GeneratedCode';
 import { BodyEditor } from '@/components/restClient/BodyEditor';
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 
-export const RequestTabs = () => {
-  const t = useTranslations('RestFulClient');
+interface RequestTabsProps {
+  requestHeaders: HeaderRow[];
+  setRequestHeaders: (value: HeaderRow[]) => void;
+}
+
+export const RequestTabs = ({
+  requestHeaders,
+  setRequestHeaders,
+}: RequestTabsProps) => {
+  const t = useTranslations('RestFullClient');
 
   const tabs = [
     { key: 'HEADERS', value: 'headersTitle' },
@@ -31,7 +42,12 @@ export const RequestTabs = () => {
       </div>
 
       <div className="bg-card">
-        {activeTab === 'HEADERS' && <Headers />}
+        {activeTab === 'HEADERS' && (
+          <RequestHeaders
+            requestHeaders={requestHeaders}
+            setRequestHeaders={setRequestHeaders}
+          />
+        )}
         {activeTab === 'BODY' && <BodyEditor />}
         {activeTab === 'CODE' && <GeneratedCode />}
       </div>

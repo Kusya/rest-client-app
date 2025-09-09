@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl';
 
 export const ResponseSection = () => {
-  const t = useTranslations('RestFulClient');
+  const t = useTranslations('RestFullClient');
 
   return (
     <div className="p-1">

@@ -1,24 +1,43 @@
 'use client';
-import { EndpointUrl } from '@/components/restClient/EndpointUrl';
-import { Method } from '@/components/restClient/Method';
+import { RequestUrlInput } from '@/components/restClient/RequestUrlInput';
+import { MethodSelect } from '@/components/restClient/MethodSelect';
 import { RequestTabs } from '@/components/restClient/RequestTabs';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
+import { HeaderRow } from './RequestHeaders';
 
-export default function Page() {
-  const t = useTranslations('RestFulClient');
-  const [method, setMethod] = useState('');
+export default function RequestSection() {
+  const t = useTranslations('RestFullClient');
+  const [method, setMethod] = useState('GET');
+  const [requestUrl, setRequestUrl] = useState('');
+  const [requestHeaders, setRequestHeaders] = useState<HeaderRow[]>([
+    { key: 'Cache-Control', value: 'no-cache' },
+  ]);
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    console.log(method, requestUrl, requestHeaders);
+  };
 
   return (
-    <div>
-      <div className="flex w-full flex-row items-center">
-        <Method sendMethodUp={setMethod} />
-        <EndpointUrl />
-        <button className="mx-1">{t('sendBtn')}</button>
-      </div>
-      {/* //todo: next line is a stub. remove if not needed */}
-      <div>{method}</div>
-      <RequestTabs />
-    </div>
+    <section>
+      <form
+        onSubmit={handleSubmit}
+        className="flex w-full flex-col items-center"
+      >
+        <div className="flex w-full items-center">
+          <MethodSelect sendMethodUp={setMethod} defaultValue={method} />
+          <RequestUrlInput
+            requestUrl={requestUrl}
+            sendRequestUrlUp={setRequestUrl}
+          />
+          <button className="mx-1">{t('sendBtn')}</button>
+        </div>
+        <RequestTabs
+          requestHeaders={requestHeaders}
+          setRequestHeaders={setRequestHeaders}
+        />
+      </form>
+    </section>
   );
 }

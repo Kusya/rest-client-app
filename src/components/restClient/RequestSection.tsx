@@ -16,7 +16,11 @@ export default function RequestSection() {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    console.log(method, requestUrl, requestHeaders);
+    console.log({
+      method: method,
+      requestUrl: requestUrl,
+      requestHeaders: requestHeaders,
+    });
   };
 
   return (

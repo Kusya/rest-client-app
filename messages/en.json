@@ -95,7 +95,7 @@
   },
   "RestFullClient": {
     "restClient": "REST Client",
-    "apiPlaceholder": "insert Api string",
+    "apiPlaceholder": "Enter URL or past text",
     "sendBtn": "Send",
     "headersTitle": "Headers",
     "headersKey": "Key",

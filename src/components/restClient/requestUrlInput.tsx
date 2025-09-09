@@ -17,7 +17,7 @@ export const RequestUrlInput = ({
         value={requestUrl}
         name="requestUrl"
         className="request-url-input"
-        placeholder={t('restClient')}
+        placeholder={t('apiPlaceholder')}
       />
     </div>
   );

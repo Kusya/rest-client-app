@@ -13,6 +13,7 @@ export default function RequestSection() {
   const [requestHeaders, setRequestHeaders] = useState<HeaderRow[]>([
     { key: 'Cache-Control', value: 'no-cache' },
   ]);
+  const [requestBody, setRequestBody] = useState('');
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -20,6 +21,7 @@ export default function RequestSection() {
       method: method,
       requestUrl: requestUrl,
       requestHeaders: requestHeaders,
+      requestBody: JSON.stringify(requestBody),
     });
   };
 
@@ -40,6 +42,8 @@ export default function RequestSection() {
         <RequestTabs
           requestHeaders={requestHeaders}
           setRequestHeaders={setRequestHeaders}
+          requestBody={requestBody}
+          setRequestBody={setRequestBody}
         />
       </form>
     </section>

@@ -10,11 +10,15 @@ import { useTranslations } from 'next-intl';
 interface RequestTabsProps {
   requestHeaders: HeaderRow[];
   setRequestHeaders: (value: HeaderRow[]) => void;
+  requestBody: string;
+  setRequestBody: (value: string) => void;
 }
 
 export const RequestTabs = ({
   requestHeaders,
   setRequestHeaders,
+  requestBody,
+  setRequestBody,
 }: RequestTabsProps) => {
   const t = useTranslations('RestFullClient');
 
@@ -30,6 +34,7 @@ export const RequestTabs = ({
       <div className="border-line flex border-b">
         {tabs.map((tab) => (
           <button
+            type="button"
             key={tab.key}
             onClick={() => setActiveTab(tab.key)}
             className={`tab bg-card px-4 py-2 text-sm font-medium transition-colors duration-200 ${
@@ -48,7 +53,12 @@ export const RequestTabs = ({
             setRequestHeaders={setRequestHeaders}
           />
         )}
-        {activeTab === 'BODY' && <BodyEditor />}
+        {activeTab === 'BODY' && (
+          <BodyEditor
+            requestBody={requestBody}
+            setRequestBody={setRequestBody}
+          />
+        )}
         {activeTab === 'CODE' && <GeneratedCode />}
       </div>
     </div>

@@ -129,11 +129,15 @@ button.tab.active {
 }
 
 .request-header-button {
-  @apply bg-transparent border-0
+  @apply border-0 bg-transparent;
 }
 
 .request-header-button svg {
-  @apply h-5 w-5
+  @apply h-5 w-5 text-gray-400
+}
+
+.request-header-button:hover svg {
+  @apply text-current
 }
 
 header {

@@ -7,16 +7,18 @@ import { useState } from 'react';
 import { HeaderRow } from './RequestHeaders';
 
 export default function RequestSection() {
+  const initialRequestHeaders = [{ key: 'Cache-Control', value: 'no-cache' }];
   const t = useTranslations('RestFullClient');
   const [method, setMethod] = useState('GET');
   const [requestUrl, setRequestUrl] = useState('');
-  const [requestHeaders, setRequestHeaders] = useState<HeaderRow[]>([
-    { key: 'Cache-Control', value: 'no-cache' },
-  ]);
+  const [requestHeaders, setRequestHeaders] = useState<HeaderRow[]>(
+    initialRequestHeaders
+  );
   const [requestBody, setRequestBody] = useState('');
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    //consol.log must be remove after implement request function
     console.log({
       method: method,
       requestUrl: requestUrl,

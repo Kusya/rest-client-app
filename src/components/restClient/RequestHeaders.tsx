@@ -2,6 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
+import { Plus, Trash } from '@/components/svgs';
 
 export type HeaderRow = {
   key: string;
@@ -59,9 +60,9 @@ export const RequestHeaders = ({
                 {row.value}{' '}
                 <button
                   onClick={() => handleDelButton(index)}
-                  className="w-14 uppercase"
+                  className="request-header-button"
                 >
-                  del
+                  <Trash />
                 </button>
               </td>
             </tr>
@@ -86,10 +87,10 @@ export const RequestHeaders = ({
               />
               <button
                 type="button"
-                className="w-14 text-sm uppercase"
+                className="request-header-button"
                 onClick={handleAddButton}
               >
-                add
+                <Plus />
               </button>
             </td>
           </tr>

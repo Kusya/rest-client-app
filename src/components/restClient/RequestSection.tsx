@@ -35,7 +35,7 @@ export default function RequestSection() {
             requestUrl={requestUrl}
             sendRequestUrlUp={setRequestUrl}
           />
-          <button className="mx-1">{t('sendBtn')}</button>
+          <button className="request-send-btn">{t('sendBtn')}</button>
         </div>
         <RequestTabs
           requestHeaders={requestHeaders}

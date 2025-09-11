@@ -20,7 +20,7 @@ export const RequestHeaders = ({
 }: RequestHeadersProps) => {
   const [keyHeader, setKeyHeader] = useState('');
   const [valueHeader, setValueHeader] = useState('');
-  const t = useTranslations('RestFullClient');
+  const t = useTranslations('RestFulClient');
 
   const handleAddButton = () => {
     if (keyHeader === '' || valueHeader === '') return;

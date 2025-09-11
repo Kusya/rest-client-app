@@ -8,7 +8,7 @@ import { HeaderRow } from './RequestHeaders';
 
 export default function RequestSection() {
   const initialRequestHeaders = [{ key: 'Cache-Control', value: 'no-cache' }];
-  const t = useTranslations('RestFullClient');
+  const t = useTranslations('RestFulClient');
   const [method, setMethod] = useState('GET');
   const [requestUrl, setRequestUrl] = useState('');
   const [requestHeaders, setRequestHeaders] = useState<HeaderRow[]>(

@@ -20,7 +20,7 @@ export const RequestTabs = ({
   requestBody,
   setRequestBody,
 }: RequestTabsProps) => {
-  const t = useTranslations('RestFullClient');
+  const t = useTranslations('RestFulClient');
 
   const tabs = [
     { key: 'HEADERS', value: 'headersTitle' },

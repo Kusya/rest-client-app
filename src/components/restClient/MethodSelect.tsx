@@ -9,7 +9,6 @@ export const MethodSelect = ({
   sendMethodUp,
   defaultValue,
 }: MethodSelectProps) => {
-
   return (
     <div className="p-1">
       <select

@@ -9,7 +9,7 @@ export const RequestUrlInput = ({
   sendRequestUrlUp,
   requestUrl,
 }: RequestUrlInputProps) => {
-  const t = useTranslations('RestFullClient');
+  const t = useTranslations('RestFulClient');
   return (
     <div className="w-full p-1">
       <input

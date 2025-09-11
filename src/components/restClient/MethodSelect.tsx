@@ -9,7 +9,6 @@ export const MethodSelect = ({
   sendMethodUp,
   defaultValue,
 }: MethodSelectProps) => {
-  const methods = METHODS;
 
   return (
     <div className="p-1">
@@ -21,7 +20,7 @@ export const MethodSelect = ({
           sendMethodUp(e.target.value);
         }}
       >
-        {methods.map((method) => (
+        {METHODS.map((method) => (
           <option key={method} value={method}>
             {method}
           </option>

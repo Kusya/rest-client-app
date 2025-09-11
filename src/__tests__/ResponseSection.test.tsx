@@ -12,6 +12,8 @@ describe('ResponseSection content tests', () => {
         <ResponseSection />
       </NextIntlClientProvider>
     );
-    expect(screen.getByRole('heading', { name: 'Response' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Response' })
+    ).toBeInTheDocument();
   });
 });

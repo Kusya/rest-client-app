@@ -28,6 +28,7 @@
   "SignInForm": {
     "formTitle": "Sign In",
     "submitButtonTitle": "Sign In",
+    "loadingButtonTitle": "Requesting...",
     "emailLabel": "Email",
     "emailPlaceholder": "name@example.com",
     "passwordLabel": "Password",
@@ -43,6 +44,7 @@
   "SignUpForm": {
     "formTitle": "Sign Up",
     "submitButtonTitle": "Sign Up",
+    "loadingButtonTitle": "Requesting...",
     "nameLabel": "Name",
     "namePlaceholder": "Enter your name",
     "emailLabel": "Email",

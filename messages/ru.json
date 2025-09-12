@@ -29,6 +29,7 @@
   "SignInForm": {
     "formTitle": "Войти",
     "submitButtonTitle": "Войти",
+    "loadingButtonTitle": "Запрашиваем...",
     "emailLabel": "Эл. почта",
     "emailPlaceholder": "name@example.com",
     "passwordLabel": "Пароль",
@@ -44,6 +45,7 @@
   "SignUpForm": {
     "formTitle": "Зарегистрироваться",
     "submitButtonTitle": "Зарегистрироваться",
+    "loadingButtonTitle": "Запрашиваем...",
     "nameLabel": "Имя",
     "namePlaceholder": "Введите ваше имя",
     "emailLabel": "Эл. почта",

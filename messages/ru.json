@@ -106,6 +106,8 @@
     "responseSectionTitle": "Ответ"
   },
   "Variables": {
-    "pageTitle": "Переменные"
+    "pageTitle": "Переменный",
+    "variable": "Переменная",
+    "variableValue": "Значение"
   }
 }

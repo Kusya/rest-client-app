@@ -105,6 +105,8 @@
     "responseSectionTitle": "Response"
   },
   "Variables": {
-    "pageTitle": "Variables"
+    "pageTitle": "Variables",
+    "variable": "Variable",
+    "variableValue": "Value"
   }
 }

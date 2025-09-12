@@ -103,5 +103,8 @@
     "codeTitle": "Generator code",
     "requestBodyTitle": "Body",
     "responseSectionTitle": "Response"
+  },
+  "Variables": {
+    "pageTitle": "Variables"
   }
 }

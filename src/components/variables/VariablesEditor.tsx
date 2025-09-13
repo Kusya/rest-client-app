@@ -3,20 +3,18 @@
 import { Plus, Trash } from '@/components/svgs';
 import { useRef, useState } from 'react';
 import { useTranslations } from 'use-intl';
+import { omit } from 'lodash';
 
-type Variable = {
-  variable: string;
-  value: string;
-};
+type Variable = Record<string, string>;
 
 export function VariablesEditor() {
   const t = useTranslations('Variables');
   const variableRef = useRef<HTMLInputElement>(null);
   const variableValueRef = useRef<HTMLInputElement>(null);
-  const [variables, setVariables] = useState<Variable[]>([]);
+  const [variables, setVariables] = useState<Variable>({});
 
-  const handleDelButton = (index: number) => {
-    setVariables((prev) => prev.filter((_, i) => i !== index));
+  const handleDelButton = (key: string) => {
+    setVariables(omit(variables, key));
   };
 
   const handleAddButton = () => {
@@ -24,12 +22,11 @@ export function VariablesEditor() {
     const variableValueInput = variableValueRef.current;
     if (!variableInput?.value.trim() || !variableValueInput?.value.trim())
       return;
-    const newVariable = {
-      variable: variableInput.value.trim(),
-      value: variableValueInput.value.trim(),
-    };
 
-    setVariables((prev) => prev.concat(newVariable));
+    setVariables((prev) => ({
+      ...prev,
+      [variableInput.value.trim()]: variableValueInput?.value.trim(),
+    }));
     variableInput.value = '';
     variableValueInput.value = '';
     variableInput.focus();
@@ -49,13 +46,13 @@ export function VariablesEditor() {
           </tr>
         </thead>
         <tbody>
-          {variables.map((row, index) => (
-            <tr className="border-t-1 border-gray-600 p-1" key={index}>
-              <td className="px-4 py-2 text-sm">{row.variable}</td>
+          {Object.entries(variables).map(([key, value]) => (
+            <tr className="border-t-1 border-gray-600 p-1" key={key}>
+              <td className="px-4 py-2 text-sm">{key}</td>
               <td className="flex w-full items-center justify-between gap-2 border-l-1 border-gray-600 px-4 py-1 text-sm">
-                {row.value}{' '}
+                {value}{' '}
                 <button
-                  onClick={() => handleDelButton(index)}
+                  onClick={() => handleDelButton(key)}
                   className="request-header-button"
                 >
                   <Trash />

@@ -31,6 +31,9 @@ export async function createClient() {
           }
         },
       },
+      auth: {
+        autoRefreshToken: true,
+      },
     }
   );
 }

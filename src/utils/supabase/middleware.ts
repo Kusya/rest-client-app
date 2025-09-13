@@ -41,8 +41,8 @@ export async function createClient(request: NextRequest) {
   );
 
   const {
-    data: { session },
-  } = await supabase.auth.getSession();
+    data: { user },
+  } = await supabase.auth.getUser();
 
   const pathname = request.nextUrl.pathname;
 
@@ -66,7 +66,7 @@ export async function createClient(request: NextRequest) {
     pathWithoutLocale.startsWith(ROUTES.history) ||
     pathWithoutLocale.startsWith(ROUTES.variables);
 
-  if (!session && isPrivateRoute) {
+  if (!user && isPrivateRoute) {
     const url = new URL(ROUTES.signIn, request.url);
     if (currentLocale) {
       url.pathname = `/${currentLocale}${ROUTES.signIn}`;
@@ -77,7 +77,7 @@ export async function createClient(request: NextRequest) {
   }
 
   if (
-    session &&
+    user &&
     (pathWithoutLocale === ROUTES.signIn || pathWithoutLocale === ROUTES.signUp)
   ) {
     const url = new URL(ROUTES.restfulClient, request.url);

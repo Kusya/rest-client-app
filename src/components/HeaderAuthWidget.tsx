@@ -1,20 +1,29 @@
 import { ROUTES } from '@/config/routes';
 import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
+import { Session } from '@supabase/supabase-js';
 
 function HeaderAuthWidget({
-  isLoggedIn,
-  handleSignOut,
+  session,
+  onSignOut,
 }: {
-  isLoggedIn: boolean;
-  handleSignOut: () => void;
+  session: Session | null;
+  onSignOut: VoidFunction;
 }) {
   const t = useTranslations('Header');
 
   return (
     <div>
-      {isLoggedIn ? (
-        <button onClick={handleSignOut}>{t('signOutButton')}</button>
+      {session ? (
+        <div className="flex items-center gap-4">
+          <span className="text-sm">{session.user.email}</span>
+          <button
+            onClick={onSignOut}
+            className="no-hover-text no-link-decoration bg-primary border-primary cursor-pointer rounded-md border px-3 py-1 transition-all duration-300 ease-in-out hover:bg-[var(--chart-1)]"
+          >
+            {t('signOutButton')}
+          </button>
+        </div>
       ) : (
         <nav className="flex gap-2">
           <Link

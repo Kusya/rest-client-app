@@ -49,7 +49,7 @@
   "SignUpForm": {
     "formTitle": "Зарегистрироваться",
     "submitButtonTitle": "Зарегистрироваться",
-    "loadingButtonTitle": "Запрашиваем...",
+    "loadingButtonTitle": "Отправляем данные...",
     "nameLabel": "Имя",
     "namePlaceholder": "Введите ваше имя",
     "emailLabel": "Эл. почта",

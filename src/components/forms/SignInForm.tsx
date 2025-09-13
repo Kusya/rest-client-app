@@ -1,9 +1,10 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
+import { useRouter } from 'next/navigation';
 import { Link } from '@/i18n/navigation';
 
 import { Label } from '@/components/ui/label';
@@ -11,11 +12,16 @@ import { Input } from '@/components/ui/input';
 import { signInSchema } from '@/schemas/signIn';
 import { ROUTES } from '@/config/routes';
 
+import { createClient } from '@/utils/supabase/client';
+
 import type { SignInFormType } from '@/schemas/signIn';
 
 export const SignInForm = () => {
   const t = useTranslations('SignInForm');
   const schema = useMemo(() => signInSchema(t), [t]);
+  const router = useRouter();
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const {
     register,
@@ -26,8 +32,21 @@ export const SignInForm = () => {
     mode: 'onChange',
   });
 
-  const onSubmit = handleSubmit((data: SignInFormType) => {
-    console.log(data);
+  const onSubmit = handleSubmit(async (data: SignInFormType) => {
+    setIsLoading(true);
+    setError(null);
+
+    const supabase = createClient();
+    const { error } = await supabase.auth.signInWithPassword({
+      email: data.email,
+      password: data.password,
+    });
+    if (error) {
+      setError(error.message);
+    } else {
+      router.push('/restful-client');
+    }
+    setIsLoading(false);
   });
 
   return (
@@ -65,9 +84,15 @@ export const SignInForm = () => {
           )}
         </div>
 
-        <div className="flex justify-center">
-          <button disabled={!isValid} type="submit">
-            {t('submitButtonTitle')}
+        {error && <p className="text-center text-sm text-red-500">{error}</p>}
+
+        <div className="mt-4 flex justify-center">
+          <button
+            disabled={!isValid || isLoading}
+            type="submit"
+            className="w-full"
+          >
+            {isLoading ? t('loadingButtonTitle') : t('submitButtonTitle')}
           </button>
         </div>
       </form>

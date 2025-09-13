@@ -16,6 +16,10 @@
     "title": "Page not found",
     "goToHomeButton": "Go back Home page"
   },
+  "VerifyEmailPage": {
+    "title": "Please check your email and confirm your account.",
+    "openInboxTitle": "Open inbox"
+  },
   "Header": {
     "signInLink": "Sign In",
     "signUpLink": "Sign Up",

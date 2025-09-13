@@ -4,6 +4,7 @@ import { hasLocale, Locale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
 import { notFound } from 'next/navigation';
+import { createClient } from '@/utils/supabase/server';
 import Footer from '@/components/Footer';
 import HeaderWrapper from '@/components/HeaderWrapper';
 
@@ -53,6 +54,17 @@ export default async function LocalLayout({
 
   setRequestLocale(locale);
 
+  let session;
+  try {
+    const supabase = await createClient();
+    const {
+      data: { session: supabaseSession },
+    } = await supabase.auth.getSession();
+    session = supabaseSession;
+  } catch (error) {
+    console.error('Failed to create Supabase client:', error);
+  }
+
   return (
     <html lang={locale}>
       <body
@@ -60,7 +72,7 @@ export default async function LocalLayout({
       >
         <NextIntlClientProvider>
           <div className="flex min-h-[100vh] flex-col pt-24" id="root">
-            <HeaderWrapper />
+            <HeaderWrapper initialSession={session} />
             <main className="flex-1">{children}</main>
             <Footer />
           </div>

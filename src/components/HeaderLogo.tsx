@@ -10,7 +10,7 @@ const HeaderLogo = () => {
       href={ROUTES.home}
     >
       <Image
-        src="/dziki-logo.png"
+        src="/dziki-logo.webp"
         width={60}
         height={66}
         priority={true}

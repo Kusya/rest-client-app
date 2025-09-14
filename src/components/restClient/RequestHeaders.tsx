@@ -3,11 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { Plus, Trash } from '@/components/svgs';
-
-export type HeaderRow = {
-  key: string;
-  value: string;
-};
+import { HeaderRow } from '../types/header';
 
 interface RequestHeadersProps {
   requestHeaders: HeaderRow[];

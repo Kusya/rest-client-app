@@ -100,14 +100,14 @@
     }
   },
   "RestFulClient": {
-    "restClient": "Rest Client",
-    "apiPlaceholder": "insert Api string",
+    "restClient": "REST Client",
+    "apiPlaceholder": "Enter URL or past text",
     "sendBtn": "Send",
     "headersTitle": "Headers",
     "headersKey": "Key",
     "headersValue": "Value",
-    "codeTitle": "Generater сode",
+    "codeTitle": "Generator code",
     "requestBodyTitle": "Body",
-    "responseSectionTitle": "Responce"
+    "responseSectionTitle": "Response"
   }
 }

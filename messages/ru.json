@@ -101,7 +101,7 @@
     }
   },
   "RestFulClient": {
-    "restClient": "Rest Клиент",
+    "restClient": "REST клиент",
     "apiPlaceholder": "введите Api строку",
     "sendBtn": "Отправить",
     "headersTitle": "Заголовки",

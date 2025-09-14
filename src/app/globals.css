@@ -96,7 +96,7 @@ button {
 }
 
 button.tab {
-  @apply bg-card text-card-foreground border-hidden transition-all duration-300 ease-in-out;
+  @apply bg-card text-card-foreground rounded-none border-0 border-b-2 border-transparent transition-all duration-300 ease-in-out;
   &:disabled {
     @apply bg-menu text-muted-foreground;
   }
@@ -105,7 +105,7 @@ button.tab {
   }
 }
 button.tab.active {
-  @apply text-accent;
+  @apply text-accent border-accent border-b-2;
 }
 
 .no-hover-text:hover {
@@ -114,6 +114,38 @@ button.tab.active {
 
 .no-link-decoration {
   @apply no-underline;
+}
+
+.request-header-input {
+  @apply rounded-none border-1 border-transparent outline-0 focus:border-1;
+}
+
+.request-url-input {
+  @apply w-full px-4 py-2;
+}
+
+.request-send-btn {
+  @apply mx-1 py-2 uppercase;
+}
+
+.request-method-selector {
+  @apply py-2;
+}
+
+.request-header-button {
+  @apply border-0 bg-transparent;
+}
+
+.request-header-button svg {
+  @apply h-5 w-5 text-gray-400;
+}
+
+.request-header-button:hover svg {
+  @apply text-current;
+}
+
+.request-textarea {
+  @apply w-full border-0 font-mono text-sm text-gray-400 outline-0;
 }
 
 header {

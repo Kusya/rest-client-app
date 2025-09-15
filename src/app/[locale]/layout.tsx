@@ -58,8 +58,8 @@ export default async function LocalLayout({
   try {
     const supabase = await createClient();
     const {
-      data: { session: supabaseSession },
-    } = await supabase.auth.getSession();
+      data: { user: supabaseSession },
+    } = await supabase.auth.getUser();
     session = supabaseSession;
   } catch (error) {
     console.error('Failed to create Supabase client:', error);

@@ -1,0 +1,77 @@
+import { describe, test, expect, vi, beforeEach } from 'vitest';
+import { render, screen, waitFor } from '@testing-library/react';
+import { NextIntlClientProvider } from 'next-intl';
+import messages from '../../messages/en.json';
+import { RestClientWrapper } from '@/components/restClient/RestClientWrapper';
+import { makeRequest } from '@/app/[locale]/restful-client/server-actions';
+
+vi.mock('@/app/[locale]/restful-client/server-actions', () => ({
+  makeRequest: vi.fn().mockResolvedValue(''),
+}));
+
+const stableParams = {
+  slug: [
+    'GET',
+    encodeURIComponent(btoa('https://example.com')),
+    encodeURIComponent(btoa('{"foo":"bar"}')),
+  ],
+};
+const stableSearchParams = new URLSearchParams({
+  'Content-Type': 'application/json',
+  Authorization: 'Bearer token',
+});
+
+vi.mock('next/navigation', () => ({
+  useParams: () => stableParams,
+  useSearchParams: () => stableSearchParams,
+  useRouter: () => ({
+    push: vi.fn(),
+    replace: vi.fn(),
+    refresh: vi.fn(),
+    prefetch: vi.fn(),
+  }),
+}));
+
+describe('RestClientWrapper', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  test('decode params and call makeRequest onMount', async () => {
+    render(
+      <NextIntlClientProvider locale="en" messages={messages}>
+        <RestClientWrapper />
+      </NextIntlClientProvider>
+    );
+
+    await waitFor(() => {
+      expect(makeRequest).toHaveBeenCalledWith({
+        url: 'https://example.com',
+        method: 'GET',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' },
+          { key: 'Authorization', value: 'Bearer token' },
+        ],
+        body: '{"foo":"bar"}',
+      });
+    });
+
+    expect(await screen.findByLabelText('Response Field')).toHaveTextContent(
+      ''
+    );
+  });
+
+  test('renew response while triggering callParentFetch', async () => {
+    render(
+      <NextIntlClientProvider locale="en" messages={messages}>
+        <RestClientWrapper />
+      </NextIntlClientProvider>
+    );
+
+    screen.getByText('Send').click();
+
+    await waitFor(() => {
+      expect(makeRequest).toHaveBeenCalledTimes(2);
+    });
+  });
+});

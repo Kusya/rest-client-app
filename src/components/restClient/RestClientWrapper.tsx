@@ -54,7 +54,7 @@ export const RestClientWrapper = () => {
     if (startRequest) {
       handleSubmit(startRequest);
     }
-  }, [params, searchParams]);
+  }, [params, searchParams, startRequest]);
 
   const handleSubmit = async (req: RequestContent) => {
     try {

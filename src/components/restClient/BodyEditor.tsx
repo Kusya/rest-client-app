@@ -1,3 +1,4 @@
+import { prettify } from '@/utils/jsonPrettify';
 import { ChangeEvent, useState } from 'react';
 
 interface BodyEditorProps {
@@ -10,6 +11,7 @@ export const BodyEditor = ({
   setRequestBody,
 }: BodyEditorProps) => {
   const [generatedJson, setGeneratedJson] = useState(requestBody);
+  const [error, setError] = useState('');
   const [rowNumber, setRowNumber] = useState(generatedJson.split('\n').length);
   const handleInputChange = (e: ChangeEvent<HTMLTextAreaElement>) => {
     const bodyValue = e.target.value;
@@ -18,8 +20,23 @@ export const BodyEditor = ({
     setRequestBody(bodyValue);
   };
 
+  const prettifyBody = () => {
+    try {
+      setGeneratedJson(prettify(generatedJson));
+      setError('');
+    } catch (err) {
+      setError('Invalid JSON: ' + (err as Error).message);
+    }
+  };
+
   return (
     <div className="py-2">
+      <div className="flex">
+        <a className="px-4" onClick={prettifyBody}>
+          Prettify
+        </a>
+        <div className="px-4 text-red-400">{error}</div>
+      </div>
       <div className="bg-menu flex rounded-md">
         <div className="py-1 pr-6 pl-4 font-mono text-sm text-gray-400">
           {Array.from({ length: rowNumber }, (_, i) => i + 1).map((item) => (

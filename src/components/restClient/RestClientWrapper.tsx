@@ -69,7 +69,6 @@ export const RestClientWrapper = () => {
       }
     } catch (err: unknown) {
       setResponse(`Error: ${err}`);
-    } finally {
     }
   };
 

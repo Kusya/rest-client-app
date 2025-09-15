@@ -82,7 +82,11 @@ export default function RequestSection({
             requestUrl={requestUrl}
             sendRequestUrlUp={setRequestUrl}
           />
-          <button type="submit" className="request-send-btn">
+          <button
+            aria-label="Send Button"
+            type="submit"
+            className="request-send-btn"
+          >
             {t('sendBtn')}
           </button>
         </div>

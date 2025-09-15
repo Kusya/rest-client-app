@@ -12,6 +12,7 @@ export const MethodSelect = ({
   return (
     <div className="p-1">
       <select
+        aria-label="Method Select"
         className="request-method-selector"
         name="requestMethod"
         value={defaultValue}

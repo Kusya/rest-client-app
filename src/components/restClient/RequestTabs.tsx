@@ -33,6 +33,7 @@ export const RequestTabs = ({
         {tabs.map((tab) => (
           <button
             type="button"
+            aria-label={tab.key + 'Tab'}
             key={tab.key}
             onClick={() => setActiveTab(tab.key)}
             className={`tab bg-card px-4 py-2 text-sm font-medium transition-colors duration-200 ${

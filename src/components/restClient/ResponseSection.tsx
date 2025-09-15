@@ -18,7 +18,12 @@ export const ResponseSection = ({
   return (
     <div className="p-1">
       <h1 className="border-line border-b">{t('responseSectionTitle')}</h1>
-      <textarea aria-label="Response Field" className="w-full" value={responseJson} readOnly></textarea>
+      <textarea
+        aria-label="Response Field"
+        className="w-full"
+        value={responseJson}
+        readOnly
+      ></textarea>
     </div>
   );
 };

@@ -107,6 +107,7 @@
   "Variables": {
     "pageTitle": "Variables",
     "variable": "Variable",
-    "variableValue": "Value"
+    "variableValue": "Value",
+    "noVariables": "No variables, please create your first variable."
   }
 }

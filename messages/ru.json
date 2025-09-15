@@ -108,6 +108,7 @@
   "Variables": {
     "pageTitle": "Переменный",
     "variable": "Переменная",
-    "variableValue": "Значение"
+    "variableValue": "Значение",
+    "noVariables": "Нет переменных, создай свою первую переменную."
   }
 }

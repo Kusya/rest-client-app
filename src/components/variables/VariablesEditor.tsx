@@ -1,11 +1,37 @@
 'use client';
 
 import { Plus, Trash } from '@/components/svgs';
-import { useRef, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'use-intl';
 import { omit } from 'lodash';
 
 type Variable = Record<string, string>;
+interface VariableRowProps {
+  keyName: string;
+  value: string;
+  onDelete: (key: string) => void;
+}
+
+const VariableRow = memo(function VariableRow({
+  keyName,
+  value,
+  onDelete,
+}: VariableRowProps) {
+  return (
+    <tr className="border-t-1 border-gray-600 p-1">
+      <td className="px-4 py-2 text-sm">{keyName}</td>
+      <td className="flex w-full items-center justify-between gap-2 border-l-1 border-gray-600 px-4 py-1 text-sm">
+        {value}
+        <button
+          onClick={() => onDelete(keyName)}
+          className="request-header-button"
+        >
+          <Trash />
+        </button>
+      </td>
+    </tr>
+  );
+});
 
 export function VariablesEditor() {
   const t = useTranslations('Variables');
@@ -13,23 +39,31 @@ export function VariablesEditor() {
   const variableValueRef = useRef<HTMLInputElement>(null);
   const [variables, setVariables] = useState<Variable>({});
 
+  useEffect(() => {
+    const savedVariables = localStorage.getItem('variables');
+    if (!savedVariables) return;
+    setVariables(JSON.parse(savedVariables));
+  }, []);
+
+  useEffect(() => {
+    localStorage.setItem('variables', JSON.stringify(variables));
+  }, [variables]);
+
   const handleDelButton = (key: string) => {
     setVariables(omit(variables, key));
   };
 
   const handleAddButton = () => {
-    const variableInput = variableRef.current;
-    const variableValueInput = variableValueRef.current;
-    if (!variableInput?.value.trim() || !variableValueInput?.value.trim())
-      return;
+    const key = variableRef.current?.value.trim();
+    const value = variableValueRef.current?.value.trim();
 
-    setVariables((prev) => ({
-      ...prev,
-      [variableInput.value.trim()]: variableValueInput?.value.trim(),
-    }));
-    variableInput.value = '';
-    variableValueInput.value = '';
-    variableInput.focus();
+    if (!key || !value) return;
+
+    setVariables((prev) => ({ ...prev, [key]: value }));
+
+    if (variableRef.current) variableRef.current.value = '';
+    if (variableValueRef.current) variableValueRef.current.value = '';
+    variableRef.current?.focus();
   };
 
   return (
@@ -46,19 +80,20 @@ export function VariablesEditor() {
           </tr>
         </thead>
         <tbody>
-          {Object.entries(variables).map(([key, value]) => (
-            <tr className="border-t-1 border-gray-600 p-1" key={key}>
-              <td className="px-4 py-2 text-sm">{key}</td>
-              <td className="flex w-full items-center justify-between gap-2 border-l-1 border-gray-600 px-4 py-1 text-sm">
-                {value}{' '}
-                <button
-                  onClick={() => handleDelButton(key)}
-                  className="request-header-button"
-                >
-                  <Trash />
-                </button>
+          {Object.keys(variables).length === 0 && (
+            <tr>
+              <td className="px-4 py-2 text-center text-sm" colSpan={2}>
+                {t('noVariables')}
               </td>
             </tr>
+          )}
+          {Object.entries(variables).map(([key, value]) => (
+            <VariableRow
+              key={key}
+              keyName={key}
+              value={value}
+              onDelete={handleDelButton}
+            />
           ))}
           <tr className="border-t-1 border-gray-600 px-4 py-1">
             <td className="p-1">

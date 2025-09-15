@@ -6,7 +6,10 @@
     "notFoundPage": "to Page 404",
     "signInLink": "Sign In",
     "signUpLink": "Sign Up",
-    "welcomeHeading": "Welcome to <span>DZIKI</span> REST client!"
+    "welcomeHeading": "Welcome to <span>DZIKI</span> REST client!",
+    "navRestful": "RESTful client",
+    "navVariables": "Variables",
+    "navHistory": "History"
   },
   "LocaleLayout": {
     "title": "Rest Client App",
@@ -103,5 +106,8 @@
     "codeTitle": "Generator code",
     "requestBodyTitle": "Body",
     "responseSectionTitle": "Response"
+  },
+  "History": {
+    "title": "History"
   }
 }

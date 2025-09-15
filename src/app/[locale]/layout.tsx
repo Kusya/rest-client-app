@@ -59,7 +59,7 @@ export default async function LocalLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <NextIntlClientProvider>
-          <div className="flex min-h-[100vh] flex-col pt-24" id="root">
+          <div className="flex min-h-[100vh] flex-col pt-[92px]" id="root">
             <HeaderWrapper />
             <main className="flex-1">{children}</main>
             <Footer />

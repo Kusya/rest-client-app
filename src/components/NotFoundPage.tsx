@@ -8,7 +8,7 @@ const NotFoundPage = () => {
   const t = useTranslations('PageNotFound');
 
   return (
-    <div className="flex w-full flex-col items-center justify-center gap-5">
+    <div className="flex w-full flex-col items-center justify-center gap-5 pt-[92px]">
       <Image
         width={350}
         height={400}

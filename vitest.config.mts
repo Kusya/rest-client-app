@@ -14,6 +14,10 @@ export default defineConfig({
         inline: ['next-intl'],
       },
     },
+    env: {
+      NEXT_PUBLIC_SUPABASE_URL: 'https://mock.supabase.co',
+      NEXT_PUBLIC_SUPABASE_ANONYMOUS_KEY: 'mock-anon-key',
+    },
     coverage: {
       provider: 'v8',
       reportsDirectory: './coverage',

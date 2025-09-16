@@ -13,7 +13,7 @@ const NotFoundPage = () => {
         width={350}
         height={400}
         priority={true}
-        src="/image/not-found.png"
+        src="/image/not-found.webp"
         alt="Not found page image"
         className="mr-15"
       />

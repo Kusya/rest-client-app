@@ -17,6 +17,10 @@
     "title": "Страница не найдена",
     "goToHomeButton": "Вернуться на главную страницу"
   },
+  "VerifyEmailPage": {
+    "title": "Пожалуйста, проверьте свою электронную почту и подтвердите учетную запись.",
+    "openInboxTitle": "Открыть входящие"
+  },
   "Header": {
     "signInLink": "Войти",
     "signUpLink": "Зарегистрироваться",
@@ -29,6 +33,7 @@
   "SignInForm": {
     "formTitle": "Войти",
     "submitButtonTitle": "Войти",
+    "loadingButtonTitle": "Запрашиваем...",
     "emailLabel": "Эл. почта",
     "emailPlaceholder": "name@example.com",
     "passwordLabel": "Пароль",
@@ -44,6 +49,7 @@
   "SignUpForm": {
     "formTitle": "Зарегистрироваться",
     "submitButtonTitle": "Зарегистрироваться",
+    "loadingButtonTitle": "Отправляем данные...",
     "nameLabel": "Имя",
     "namePlaceholder": "Введите ваше имя",
     "emailLabel": "Эл. почта",
@@ -75,21 +81,21 @@
     "mikalai": {
       "name": "Николай Олехнович",
       "position": "Frontend developer",
-      "src": "/image/mikalai-avatar.png",
+      "src": "/image/mikalai-avatar.webp",
       "github": "https://github.com/nickoff",
       "bio": "Николай — разработчик из Беларуси с уверенной технической базой и стремлением к постоянному развитию. Успешно завершил несколько обучающих программ, входя в число лучших участников. Обладает сильными коммуникативными навыками, умеет работать в команде, организовывать процессы и предлагать эффективные решения. Отличается ответственностью, лидерскими качествами и готовностью к новым вызовам."
     },
     "kusya": {
       "name": "Вероника Дементей",
       "position": "TL/Frontend developer",
-      "src": "/image/tl-avatar.png",
+      "src": "/image/tl-avatar.webp",
       "github": "https://github.com/Kusya",
       "bio": "После декретного отпуска, имея опыт работы в качестве backend-разработчика, приняла решение сосредоточиться на frontend-направлении. Активно осваиваю React с целью формирования прочной технической базы для решения задач любой сложности."
     },
     "irene": {
       "name": "Iryna Baiko",
       "position": "Frontend developer",
-      "src": "/image/avatar.png",
+      "src": "/image/avatar.webp",
       "github": "https://github.com/irinaboiko",
       "bio": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enimad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt culpa qui officia deserunt mollit anim id est laborum."
     }

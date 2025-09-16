@@ -1,21 +1,26 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
-import { Link } from '@/i18n/navigation';
+import { Link, useRouter } from '@/i18n/navigation';
 
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { signUpSchema } from '@/schemas/signUp';
 import { ROUTES } from '@/config/routes';
 
+import { createClient } from '@/utils/supabase/client';
+
 import type { SignUpFormType } from '@/schemas/signUp';
 
 export const SignUpForm = () => {
   const t = useTranslations('SignUpForm');
   const schema = useMemo(() => signUpSchema(t), [t]);
+  const router = useRouter();
+  const [error, setError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
 
   const {
     register,
@@ -26,8 +31,28 @@ export const SignUpForm = () => {
     mode: 'onChange',
   });
 
-  const onSubmit = handleSubmit((data: SignUpFormType) => {
-    console.log(data);
+  const onSubmit = handleSubmit(async (data: SignUpFormType) => {
+    setIsLoading(true);
+    setError(null);
+
+    const supabase = createClient();
+
+    const { error } = await supabase.auth.signUp({
+      email: data.email,
+      password: data.password,
+      options: {
+        data: {
+          name: data.name,
+        },
+      },
+    });
+
+    if (error) {
+      setError(error.message);
+    } else {
+      router.push('/verify-email');
+    }
+    setIsLoading(false);
   });
 
   return (
@@ -96,9 +121,15 @@ export const SignUpForm = () => {
           )}
         </div>
 
-        <div className="flex justify-center">
-          <button disabled={!isValid} type="submit">
-            {t('submitButtonTitle')}
+        {error && <p className="text-center text-sm text-red-500">{error}</p>}
+
+        <div className="mt-4 flex justify-center">
+          <button
+            disabled={!isValid || isLoading}
+            type="submit"
+            className="w-full"
+          >
+            {isLoading ? t('loadingButtonTitle') : t('submitButtonTitle')}
           </button>
         </div>
       </form>

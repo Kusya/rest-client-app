@@ -36,7 +36,7 @@ function MainContent() {
         <Image
           width={426}
           height={640}
-          src="/image/main-page.png"
+          src="/image/main-page.webp"
           alt="Main page welcome image"
         />
       </section>

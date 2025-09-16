@@ -1,15 +1,17 @@
 import { RequestHeaders } from '@/components/restClient/RequestHeaders';
-import { GeneratedCode } from '@/components/restClient/GeneratedCode';
+import { CodeGenerator } from '@/components/restClient/GeneratedCode';
 import { BodyEditor } from '@/components/restClient/BodyEditor';
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { HeaderRow } from '../types/header';
+import { RequestContent } from '../types/requestContent';
 
 interface RequestTabsProps {
   requestHeaders: HeaderRow[];
   setRequestHeaders: (value: HeaderRow[]) => void;
   requestBody: string;
   setRequestBody: (value: string) => void;
+  request?: RequestContent;
 }
 
 export const RequestTabs = ({
@@ -17,6 +19,7 @@ export const RequestTabs = ({
   setRequestHeaders,
   requestBody,
   setRequestBody,
+  request,
 }: RequestTabsProps) => {
   const t = useTranslations('RestFulClient');
 
@@ -58,7 +61,7 @@ export const RequestTabs = ({
             setRequestBody={setRequestBody}
           />
         )}
-        {activeTab === 'CODE' && <GeneratedCode />}
+        {activeTab === 'CODE' && <CodeGenerator requestContent={request} />}
       </div>
     </div>
   );

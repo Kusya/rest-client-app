@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Header from './Header';
-import { useRouter } from 'next/navigation';
+import { useRouter } from '@/i18n/navigation';
 import { Session } from '@supabase/supabase-js';
 
 import { createClient } from '@/utils/supabase/client';

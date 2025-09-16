@@ -7,7 +7,7 @@ import { PropsWithChildren } from 'react';
 export default function WorkspaceLayout({ children }: PropsWithChildren) {
   const t = useTranslations('MainPage');
   const navLink = [
-    { href: ROUTES.restClient, icon: <Restful />, title: t('navRestful') },
+    { href: ROUTES.restfulClient, icon: <Restful />, title: t('navRestful') },
     { href: ROUTES.variables, icon: <Var />, title: t('navVariables') },
     { href: ROUTES.history, icon: <History />, title: t('navHistory') },
   ];

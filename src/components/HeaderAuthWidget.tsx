@@ -16,7 +16,7 @@ function HeaderAuthWidget({
     <div>
       {session ? (
         <div className="flex items-center gap-4">
-          <span className="text-sm">{session.user.email}</span>
+          <span className="text-sm">{session.user?.email}</span>
           <button
             onClick={onSignOut}
             className="no-hover-text no-link-decoration bg-primary border-primary cursor-pointer rounded-md border px-3 py-1 transition-all duration-300 ease-in-out hover:bg-[var(--chart-1)]"

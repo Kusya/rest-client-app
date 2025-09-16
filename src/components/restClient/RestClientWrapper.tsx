@@ -6,7 +6,7 @@ import { useParams, useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
 import { RequestContent } from '../types/requestContent';
 import { HeaderRow } from '../types/header';
-import { makeRequest } from '@/app/[locale]/restful-client/server-actions';
+import { makeRequest } from '@/app/[locale]/(workspace)/restful-client/server-actions';
 
 export const RestClientWrapper = () => {
   const params = useParams();

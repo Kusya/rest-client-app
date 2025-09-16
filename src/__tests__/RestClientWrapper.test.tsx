@@ -3,9 +3,9 @@ import { render, screen, waitFor } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import messages from '../../messages/en.json';
 import { RestClientWrapper } from '@/components/restClient/RestClientWrapper';
-import { makeRequest } from '@/app/[locale]/restful-client/server-actions';
+import { makeRequest } from '@/app/[locale]/(workspace)/restful-client/server-actions';
 
-vi.mock('@/app/[locale]/restful-client/server-actions', () => ({
+vi.mock('@/app/[locale]/(workspace)/restful-client/server-actions', () => ({
   makeRequest: vi.fn().mockResolvedValue(''),
 }));
 
@@ -32,7 +32,7 @@ vi.mock('next/navigation', () => ({
   }),
 }));
 
-describe('RestClientWrapper', () => {
+describe('RestClientWrapper integration tests', () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });

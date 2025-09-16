@@ -136,6 +136,14 @@ button.tab.active {
   @apply border-0 bg-transparent;
 }
 
+.nav-link svg {
+  @apply h-5 w-5 text-gray-400;
+}
+
+.nav-link:hover svg {
+  @apply text-current;
+}
+
 .request-header-button svg {
   @apply h-5 w-5 text-gray-400;
 }

@@ -27,12 +27,12 @@ export const ResponseSection = ({
   };
   return (
     <div className="p-1">
-      <h1 className="border-line border-b">{t('responseSectionTitle')}</h1>
-      <div className="flex">
-        <a className="px-4" onClick={prettifyBody}>
+      <h1 className="border-card-line border-b">{t('responseSectionTitle')}</h1>
+      <div className="flex justify-between">
+        <div className="px-4 text-red-400">{error}</div>
+        <a className="no-link-decoration px-4" onClick={prettifyBody}>
           Prettify
         </a>
-        <div className="px-4 text-red-400">{error}</div>
       </div>
       <textarea
         aria-label="Response Field"

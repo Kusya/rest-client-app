@@ -32,7 +32,7 @@ export const RequestTabs = ({
 
   return (
     <div className="w-full p-2">
-      <div className="border-line flex border-b">
+      <div className="border-card-line flex border-b">
         {tabs.map((tab) => (
           <button
             type="button"

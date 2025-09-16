@@ -31,13 +31,13 @@ export const BodyEditor = ({
 
   return (
     <div className="py-2">
-      <div className="flex">
-        <a className="px-4" onClick={prettifyBody}>
+      <div className="flex justify-between">
+        <div className="px-4 text-red-400">{error}</div>
+        <a className="no-link-decoration px-4" onClick={prettifyBody}>
           Prettify
         </a>
-        <div className="px-4 text-red-400">{error}</div>
       </div>
-      <div className="bg-menu flex rounded-md">
+      <pre className="flex">
         <div className="py-1 pr-6 pl-4 font-mono text-sm text-gray-400">
           {Array.from({ length: rowNumber }, (_, i) => i + 1).map((item) => (
             <p key={item}>{item}</p>
@@ -51,7 +51,7 @@ export const BodyEditor = ({
           value={generatedJson}
           onChange={handleInputChange}
         />
-      </div>
+      </pre>
     </div>
   );
 };

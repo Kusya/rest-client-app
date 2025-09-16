@@ -109,5 +109,11 @@
     "codeTitle": "Generator code",
     "requestBodyTitle": "Body",
     "responseSectionTitle": "Response"
+  },
+  "Variables": {
+    "pageTitle": "Variables",
+    "variable": "Variable",
+    "variableValue": "Value",
+    "noVariables": "No variables, please create your first variable."
   }
 }

@@ -110,5 +110,11 @@
     "codeTitle": "Сгенерированный код",
     "requestBodyTitle": "Тело",
     "responseSectionTitle": "Ответ"
+  },
+  "Variables": {
+    "pageTitle": "Переменный",
+    "variable": "Переменная",
+    "variableValue": "Значение",
+    "noVariables": "Нет переменных, создай свою первую переменную."
   }
 }

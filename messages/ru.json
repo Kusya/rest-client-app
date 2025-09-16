@@ -7,7 +7,10 @@
     "notFoundPage": "на страницу 404",
     "signInLink": "Войти",
     "signUpLink": "Зарегистрироваться",
-    "welcomeHeading": "Добро пожаловать в <span>DZIKI</span> REST клиент!"
+    "welcomeHeading": "Добро пожаловать в <span>DZIKI</span> REST клиент!",
+    "navRestful": "RESTful клиент",
+    "navVariables": "Переменные",
+    "navHistory": "История"
   },
   "LocaleLayout": {
     "title": "Приложение Rest Client",
@@ -116,5 +119,8 @@
     "variable": "Переменная",
     "variableValue": "Значение",
     "noVariables": "Нет переменных, создай свою первую переменную."
+  },
+  "History": {
+    "title": "История"
   }
 }

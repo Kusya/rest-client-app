@@ -3,29 +3,72 @@ import { RequestUrlInput } from '@/components/restClient/RequestUrlInput';
 import { MethodSelect } from '@/components/restClient/MethodSelect';
 import { RequestTabs } from '@/components/restClient/RequestTabs';
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
-import { HeaderRow } from './RequestHeaders';
+import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { HeaderRow } from '../types/header';
+import { RequestContent } from '../types/requestContent';
 
-export default function RequestSection() {
+interface RequestSectionProps {
+  callParentFetch: (request: RequestContent) => void;
+  defaultValue?: RequestContent;
+}
+
+export default function RequestSection({
+  callParentFetch,
+  defaultValue,
+}: RequestSectionProps) {
   const initialRequestHeaders = [{ key: 'Cache-Control', value: 'no-cache' }];
   const t = useTranslations('RestFulClient');
-  const [method, setMethod] = useState('GET');
-  const [requestUrl, setRequestUrl] = useState('');
+  const [method, setMethod] = useState(defaultValue?.method || 'GET');
+  const [requestUrl, setRequestUrl] = useState(defaultValue?.url || '');
   const [requestHeaders, setRequestHeaders] = useState<HeaderRow[]>(
-    initialRequestHeaders
+    defaultValue?.headers || initialRequestHeaders
   );
-  const [requestBody, setRequestBody] = useState('');
+  const [requestBody, setRequestBody] = useState(defaultValue?.body || '');
+  const router = useRouter();
+
+  const getHeadersQuery = () => {
+    const query = new URLSearchParams();
+    requestHeaders.forEach((header: HeaderRow) => {
+      query.set(header.key, header.value);
+    });
+    return query;
+  };
+
+  const compoundEncodedUrl = () => {
+    const encodedUrl = encodeURIComponent(btoa(requestUrl));
+    const encodedBody = requestBody
+      ? `/${encodeURIComponent(btoa(requestBody))}`
+      : '';
+    const query = getHeadersQuery();
+
+    return `/restful-client/${method}/${encodedUrl}${encodedBody}${
+      query.toString() ? `?${query.toString()}` : ''
+    }`;
+  };
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    //consol.log must be remove after implement request function
-    console.log({
+    const newUrl = compoundEncodedUrl();
+    router.push(newUrl);
+
+    const req: RequestContent = {
       method: method,
-      requestUrl: requestUrl,
-      requestHeaders: requestHeaders,
-      requestBody: JSON.stringify(requestBody),
-    });
+      url: requestUrl,
+      headers: requestHeaders,
+      body: requestBody,
+    };
+    callParentFetch(req);
   };
+
+  useEffect(() => {
+    if (defaultValue) {
+      setMethod(defaultValue?.method);
+      setRequestUrl(defaultValue?.url);
+      setRequestHeaders(defaultValue?.headers);
+      setRequestBody(defaultValue?.body || '');
+    }
+  }, [defaultValue]);
 
   return (
     <section>
@@ -39,7 +82,11 @@ export default function RequestSection() {
             requestUrl={requestUrl}
             sendRequestUrlUp={setRequestUrl}
           />
-          <button type="submit" className="request-send-btn">
+          <button
+            aria-label="Send Button"
+            type="submit"
+            className="request-send-btn"
+          >
             {t('sendBtn')}
           </button>
         </div>

@@ -13,6 +13,7 @@ export const RequestUrlInput = ({
   return (
     <div className="w-full p-1">
       <input
+        aria-label="Request Url"
         onChange={(e) => sendRequestUrlUp(e.target.value)}
         value={requestUrl}
         name="requestUrl"

@@ -3,11 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { Plus, Trash } from '@/components/svgs';
-
-export type HeaderRow = {
-  key: string;
-  value: string;
-};
+import { HeaderRow } from '../types/header';
 
 interface RequestHeadersProps {
   requestHeaders: HeaderRow[];
@@ -70,6 +66,7 @@ export const RequestHeaders = ({
           <tr className="border-t-1 border-gray-600 px-4 py-1">
             <td className="p-1">
               <input
+                aria-label="Header Key"
                 className="request-header-input w-full text-sm"
                 name="keyHeader"
                 type="text"
@@ -79,6 +76,7 @@ export const RequestHeaders = ({
             </td>
             <td className="flex w-full flex-1 items-center gap-2 border-l-1 border-gray-600 px-4 py-1">
               <input
+                aria-label="Header Value"
                 className="request-header-input w-full text-sm"
                 name="keyValue"
                 type="text"
@@ -86,6 +84,7 @@ export const RequestHeaders = ({
                 onChange={(e) => setValueHeader(e.target.value)}
               />
               <button
+                aria-label="Add Header"
                 type="button"
                 className="request-header-button"
                 onClick={handleAddButton}

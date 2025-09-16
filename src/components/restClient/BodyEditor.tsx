@@ -27,6 +27,7 @@ export const BodyEditor = ({
           ))}
         </div>
         <textarea
+          aria-label="Body"
           rows={rowNumber}
           name="requestBody"
           className="request-textarea"

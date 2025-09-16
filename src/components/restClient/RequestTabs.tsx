@@ -1,11 +1,9 @@
-import {
-  HeaderRow,
-  RequestHeaders,
-} from '@/components/restClient/RequestHeaders';
+import { RequestHeaders } from '@/components/restClient/RequestHeaders';
 import { GeneratedCode } from '@/components/restClient/GeneratedCode';
 import { BodyEditor } from '@/components/restClient/BodyEditor';
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { HeaderRow } from '../types/header';
 
 interface RequestTabsProps {
   requestHeaders: HeaderRow[];
@@ -35,6 +33,7 @@ export const RequestTabs = ({
         {tabs.map((tab) => (
           <button
             type="button"
+            aria-label={tab.key + 'Tab'}
             key={tab.key}
             onClick={() => setActiveTab(tab.key)}
             className={`tab bg-card px-4 py-2 text-sm font-medium transition-colors duration-200 ${

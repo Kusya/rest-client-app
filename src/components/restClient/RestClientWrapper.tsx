@@ -8,13 +8,19 @@ import { RequestContent } from '../types/requestContent';
 import { HeaderRow } from '../types/header';
 import { makeRequest } from '@/app/[locale]/(workspace)/restful-client/server-actions';
 
+export type ResponseResult = {
+  status: number;
+  data?: string;
+  error?: string;
+};
+
 export const RestClientWrapper = () => {
   const params = useParams();
   const searchParams = useSearchParams();
   const [startRequest, setStartRequest] = useState<RequestContent | undefined>(
     undefined
   );
-  const [response, setResponse] = useState('');
+  const [response, setResponse] = useState<ResponseResult | null>(null);
 
   const getHeadersFromSearchParams = useCallback(() => {
     if (searchParams.size > 0) {
@@ -68,7 +74,7 @@ export const RestClientWrapper = () => {
         setResponse(res);
       }
     } catch (err: unknown) {
-      setResponse(`Error: ${err}`);
+      console.error(`ERROR: ${err}`);
     }
   };
 

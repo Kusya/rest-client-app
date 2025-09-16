@@ -9,7 +9,7 @@ import { HeaderRow } from '../types/header';
 import { makeRequest } from '@/app/[locale]/(workspace)/restful-client/server-actions';
 
 export type ResponseResult = {
-  status: number;
+  status: { code: number; text: string };
   data?: string;
   error?: string;
 };

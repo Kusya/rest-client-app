@@ -26,7 +26,7 @@ export async function makeRequest({
     const res = await fetch(url, options);
 
     const contentType = res.headers.get('content-type') || '';
-    const status = res.status;
+    const status = { code: res.status, text: res.statusText };
 
     const data = contentType.includes('application/json')
       ? JSON.stringify(await res.json(), null, 2)
@@ -35,7 +35,7 @@ export async function makeRequest({
     return { status, data };
   } catch (err) {
     return {
-      status: 500,
+      status: { code: 502, text: 'Bad Gateway' },
       error: err?.message || 'Unknown error',
     };
   }

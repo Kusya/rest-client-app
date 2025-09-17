@@ -1,27 +1,37 @@
+'use client';
+
 import { ROUTES } from '@/config/routes';
 import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import AboutTeam from './AboutTeam';
 import { NavLinksWrapper } from '@/components/NavLinksWrapper';
+import { useAuth } from '@/context/AuthContext';
 
 function MainContent() {
   const t = useTranslations('MainPage');
-  const isUserLoggedIn = true;
+  const user = useAuth()?.user;
 
   return (
     <div className="flex w-full flex-col items-center">
       <section className="flex w-full justify-between bg-[url('/bg-welcome.svg')] bg-cover bg-center bg-no-repeat px-25 py-10">
         <div className="flex flex-col gap-10">
           <h1 className="accent-word max-w-2xl text-6xl leading-tight font-bold">
-            {t.rich('welcomeHeading', {
-              span: (chunk) => (
-                <span className="color-[var(--accent)]">{chunk}</span>
-              ),
-            })}
+            {user
+              ? t.rich('welcomeUserHeading', {
+                  userName: user.user_metadata.name,
+                  span: (chunk) => (
+                    <span className="color-[var(--accent)]">{chunk}</span>
+                  ),
+                })
+              : t.rich('welcomeHeading', {
+                  span: (chunk) => (
+                    <span className="color-[var(--accent)]">{chunk}</span>
+                  ),
+                })}
           </h1>
           <div className="flex items-center justify-start gap-7">
-            {isUserLoggedIn ? (
+            {user ? (
               <NavLinksWrapper
                 wrapperStyles="flex items-center justify-start gap-7"
                 linkStyles="flex items-center gap-2 no-link-decoration no-hover-text rounded border border-[var(--primary)] bg-[var(--primary)] px-4 py-2 text-2xl font-bold hover:bg-[var(--chart-1)]"

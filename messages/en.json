@@ -7,6 +7,7 @@
     "signInLink": "Sign In",
     "signUpLink": "Sign Up",
     "welcomeHeading": "Welcome to <span>DZIKI</span> REST client!",
+    "welcomeUserHeading": "Welcome, {userName} to <span>DZIKI</span> REST client!",
     "navRestful": "RESTful client",
     "navVariables": "Variables",
     "navHistory": "History"

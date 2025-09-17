@@ -8,6 +8,7 @@
     "signInLink": "Войти",
     "signUpLink": "Зарегистрироваться",
     "welcomeHeading": "Добро пожаловать в <span>DZIKI</span> REST клиент!",
+    "welcomeUserHeading": "Добро пожаловать, {userName} в <span>DZIKI</span> REST клиент!",
     "navRestful": "RESTful клиент",
     "navVariables": "Переменные",
     "navHistory": "История"

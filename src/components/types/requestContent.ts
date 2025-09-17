@@ -14,4 +14,5 @@ export interface RequestMetrics {
   statusCode?: number;
   durationMs: number;
   errorDetails?: string;
+  fullRequestPath: string;
 }

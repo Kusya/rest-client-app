@@ -2,7 +2,7 @@
 import { ResponseSection } from '@/components/restClient/ResponseSection';
 import RequestSection from '@/components/restClient/RequestSection';
 import { decodeUrlBase64 } from '@/utils/decodeUrlBase64';
-import { useParams, useSearchParams } from 'next/navigation';
+import { useParams, usePathname, useSearchParams } from 'next/navigation';
 
 import { useCallback, useEffect, useState } from 'react';
 import { RequestContent } from '../types/requestContent';
@@ -18,6 +18,7 @@ export type ResponseResult = {
 export const RestClientWrapper = () => {
   const params = useParams();
   const searchParams = useSearchParams();
+  const pathname = usePathname();
   const [startRequest, setStartRequest] = useState<RequestContent | undefined>(
     undefined
   );
@@ -57,14 +58,22 @@ export const RestClientWrapper = () => {
     decodeAndSetRequestPartsFromParams();
   }, [decodeAndSetRequestPartsFromParams]);
 
-  const handleSubmit = async (req: RequestContent) => {
+  const handleSubmit = async (req?: RequestContent) => {
     try {
-      if (req) {
-        const res = await makeRequest(req);
+      const request = req || startRequest || null;
+      if (request) {
+        const fullPath = `${pathname}${
+          searchParams.toString() ? `?${searchParams.toString()}` : ''
+        }`;
+        const res = await makeRequest(request, fullPath);
         setResponse(res);
       }
-    } catch (err: unknown) {
-      console.error(`ERROR: ${err}`);
+    } catch (err) {
+      const res: ResponseResult = {
+        status: { code: 502, text: 'Bad Gateway' },
+        error: err?.message || 'Unknown error',
+      };
+      setResponse(res);
     }
   };
 

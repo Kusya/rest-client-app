@@ -5,6 +5,7 @@ import type {
   RequestMetrics,
 } from '@/components/types/requestContent';
 import { createClient } from '@/utils/supabase/server';
+
 export interface MakeRequestResult {
   metrics: RequestMetrics;
   data?: string;
@@ -38,7 +39,7 @@ const addRecordInDatabase = async (
       request_size: requestSize,
       response_size: metric.responseSize,
       error_details: metric.errorDetails,
-      endpoint: req.url,
+      endpoint: metric.fullRequestPath,
       request_headers: req.headers,
       request_body: req.body || null,
       request_query_params: Object.fromEntries(new URL(req.url).searchParams),
@@ -49,10 +50,10 @@ const addRecordInDatabase = async (
       .insert([insertPayload]);
 
     if (error) {
-      console.error('Error inserting request history:', error);
+      throw Error('Error inserting request history:', error);
     }
   } else {
-    console.warn('No authenticated user — skipping DB insert');
+    throw Error('No authenticated user — skipping DB insert');
   }
 };
 
@@ -68,18 +69,11 @@ const requestOptions = ({ method, headers, body }: RequestContent) => {
   return options;
 };
 
-export async function makeRequest(
-  req: RequestContent
-  //params: Params,
-  //searchParams: ReadonlyURLSearchParams
-) {
+export async function makeRequest(req: RequestContent, path: string) {
   //): Promise<MakeRequestResult>
-  console.log('makeRequest');
   const requestTimestamp = new Date().toISOString();
   const startTime = performance.now();
-
   const options = requestOptions(req);
-
   try {
     const res = await fetch(req.url, options);
 
@@ -100,7 +94,7 @@ export async function makeRequest(
       responseSize,
       statusCode: res.status,
       durationMs,
-      //todo: add request string like  /en/restful-client/GET/aHR0cHM6Ly9wb2tlYXBpLmNvL2FwaS92Mi9wb2tlbW9uP2xpbWl0PTEwMCZvZmZzZXQ9MQ%3D%3D/WwogIHsKICAgICJuYW1lIjogIml2eXNhdXIiCiAgICAidXJsIjogImh0dHBzOi8vcG9rZWFwaS5jby9hcGkvdjIvcG9rZW1vbi8yLyIKICB9LAogIHsKICAgICJuYW1lIjogIml2eXNhdXIiLAogICAgInVybCI6ICJodHRwczovL3Bva2VhcGkuY28vYXBpL3YyL3Bva2Vtb24vMi8iCiAgfQpd?Cache-Control=no-cache
+      fullRequestPath: path.toString(),
     };
 
     addRecordInDatabase(metrics, req, status.code.toString());
@@ -114,7 +108,7 @@ export async function makeRequest(
       statusCode: err.status,
       durationMs,
       errorDetails: err instanceof Error ? err.message : String(err),
-      //todo: add request string like  /en/restful-client/GET/aHR0cHM6Ly9wb2tlYXBpLmNvL2FwaS92Mi9wb2tlbW9uP2xpbWl0PTEwMCZvZmZzZXQ9MQ%3D%3D/WwogIHsKICAgICJuYW1lIjogIml2eXNhdXIiCiAgICAidXJsIjogImh0dHBzOi8vcG9rZWFwaS5jby9hcGkvdjIvcG9rZW1vbi8yLyIKICB9LAogIHsKICAgICJuYW1lIjogIml2eXNhdXIiLAogICAgInVybCI6ICJodHRwczovL3Bva2VhcGkuY28vYXBpL3YyL3Bva2Vtb24vMi8iCiAgfQpd?Cache-Control=no-cache
+      fullRequestPath: path.toString(),
     };
 
     addRecordInDatabase(metrics, req, err.code.toString());

@@ -1,4 +1,5 @@
 import { prettify } from '@/utils/jsonPrettify';
+import { useTranslations } from 'next-intl';
 import { ChangeEvent, useState } from 'react';
 
 interface BodyEditorProps {
@@ -10,6 +11,7 @@ export const BodyEditor = ({
   requestBody,
   setRequestBody,
 }: BodyEditorProps) => {
+  const t = useTranslations('RestFulClient');
   const [generatedJson, setGeneratedJson] = useState(requestBody);
   const [error, setError] = useState('');
   const [rowNumber, setRowNumber] = useState(generatedJson.split('\n').length);
@@ -25,7 +27,7 @@ export const BodyEditor = ({
       setGeneratedJson(prettify(generatedJson));
       setError('');
     } catch (err) {
-      setError('Invalid JSON: ' + (err as Error).message);
+      setError(t('requestBody.InvalidJSON') + (err as Error).message);
     }
   };
 
@@ -34,7 +36,7 @@ export const BodyEditor = ({
       <div className="flex justify-between">
         <div className="px-4 text-red-400">{error}</div>
         <a className="no-link-decoration px-4" onClick={prettifyBody}>
-          Prettify
+          {t('requestBody.Prettify')}
         </a>
       </div>
       <pre className="flex">

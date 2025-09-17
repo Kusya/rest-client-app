@@ -109,8 +109,17 @@
     "headersTitle": "Headers",
     "headersKey": "Key",
     "headersValue": "Value",
-    "codeTitle": "Generator code",
-    "requestBodyTitle": "Body",
+    "code": {
+      "Title": "Generated code",
+      "waiting": "⏳ Waiting for generation...",
+      "selectLang": "Select language:",
+      "failed": "❌ Failed to generate snippet."
+    },
+    "requestBody": {
+      "Title": "Body",
+      "Prettify": "Prettify",
+      "InvalidJSON": "Invalid JSON: "
+    },
     "responseSectionTitle": "Response"
   },
   "Variables": {

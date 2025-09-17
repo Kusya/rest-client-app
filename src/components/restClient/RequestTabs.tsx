@@ -25,8 +25,8 @@ export const RequestTabs = ({
 
   const tabs = [
     { key: 'HEADERS', value: 'headersTitle' },
-    { key: 'BODY', value: 'requestBodyTitle' },
-    { key: 'CODE', value: 'codeTitle' },
+    { key: 'BODY', value: 'requestBody.Title' },
+    { key: 'CODE', value: 'code.Title' },
   ];
   const [activeTab, setActiveTab] = useState<string>('HEADERS');
 

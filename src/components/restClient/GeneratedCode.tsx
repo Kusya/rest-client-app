@@ -5,6 +5,7 @@ import {
   toPostmanRequest,
 } from '@/utils/codegen';
 import { RequestContent } from '../types/requestContent';
+import { useTranslations } from 'next-intl';
 
 interface CodeGeneratorProps {
   requestContent?: RequestContent;
@@ -21,9 +22,8 @@ const supportedLanguages: SupportedLanguage[] = [
 ];
 
 export const CodeGenerator = ({ requestContent }: CodeGeneratorProps) => {
-  const [snippet, setSnippet] = useState<string>(
-    '⏳ Waiting for generation...'
-  );
+  const t = useTranslations('RestFulClient');
+  const [snippet, setSnippet] = useState<string>(t('code.waiting'));
   const [selectedLanguage, setSelectedLanguage] =
     useState<SupportedLanguage>('curl');
 
@@ -36,17 +36,17 @@ export const CodeGenerator = ({ requestContent }: CodeGeneratorProps) => {
           const code = await generateCodeSnippet(sdkRequest, selectedLanguage);
           setSnippet(code);
         } catch {
-          setSnippet('❌ Failed to generate snippet.');
+          setSnippet(t('code.failed'));
         }
       };
 
       fetchSnippet();
     }
-  }, [requestContent, selectedLanguage]);
+  }, [requestContent, selectedLanguage, t]);
 
   return (
     <div className="p-1">
-      <label htmlFor="language-select">Select language:</label>
+      <label htmlFor="language-select">{t('code.selectLang')}</label>
       <select
         id="language-select"
         value={selectedLanguage}
@@ -63,7 +63,7 @@ export const CodeGenerator = ({ requestContent }: CodeGeneratorProps) => {
       </select>
       <div className="mt-2">
         <pre className="p-1">
-          <code>{snippet}</code>
+          <code aria-label="codeGeneratorField">{snippet}</code>
         </pre>
       </div>
     </div>

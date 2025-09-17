@@ -110,8 +110,18 @@
     "headersTitle": "Заголовки",
     "headersKey": "Ключ",
     "headersValue": "Значение",
-    "codeTitle": "Сгенерированный код",
+    "code": {
+      "Title": "Сгенерированный код",
+      "waiting": "Ожидайте...",
+      "selectLang": "Выберите язык для генерации:",
+      "failed": "Невозможно сгенерировать код"
+    },
     "requestBodyTitle": "Тело",
+    "requestBody": {
+      "Title": "Тело",
+      "Prettify": "Формат",
+      "InvalidJSON": "Неверный JSON: "
+    },
     "responseSectionTitle": "Ответ"
   },
   "Variables": {

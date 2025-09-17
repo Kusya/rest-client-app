@@ -8,10 +8,8 @@ export type RequestContent = {
 };
 
 export interface RequestMetrics {
+  request: RequestContent;
   requestTimestamp: string;
-  requestMethod: string;
-  endpoint: string;
-  requestSize: number;
   responseSize?: number;
   statusCode?: number;
   durationMs: number;

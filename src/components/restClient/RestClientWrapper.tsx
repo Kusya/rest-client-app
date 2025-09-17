@@ -3,6 +3,7 @@ import { ResponseSection } from '@/components/restClient/ResponseSection';
 import RequestSection from '@/components/restClient/RequestSection';
 import { decodeUrlBase64 } from '@/utils/decodeUrlBase64';
 import { useParams, useSearchParams } from 'next/navigation';
+
 import { useCallback, useEffect, useState } from 'react';
 import { RequestContent } from '../types/requestContent';
 import { HeaderRow } from '../types/header';
@@ -56,21 +57,10 @@ export const RestClientWrapper = () => {
     decodeAndSetRequestPartsFromParams();
   }, [decodeAndSetRequestPartsFromParams]);
 
-  useEffect(() => {
-    if (startRequest) {
-      handleSubmit(startRequest);
-    }
-  }, [params, searchParams, startRequest]);
-
   const handleSubmit = async (req: RequestContent) => {
     try {
       if (req) {
-        const res = await makeRequest({
-          url: req.url,
-          method: req.method,
-          headers: req.headers,
-          body: req.body,
-        });
+        const res = await makeRequest(req);
         setResponse(res);
       }
     } catch (err: unknown) {

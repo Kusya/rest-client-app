@@ -3,9 +3,11 @@ import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import AboutTeam from './AboutTeam';
+import { NavLinksWrapper } from '@/components/NavLinksWrapper';
 
 function MainContent() {
   const t = useTranslations('MainPage');
+  const isUserLoggedIn = true;
 
   return (
     <div className="flex w-full flex-col items-center">
@@ -19,23 +21,32 @@ function MainContent() {
             })}
           </h1>
           <div className="flex items-center justify-start gap-7">
-            <Link
-              href={ROUTES.signIn}
-              className="no-link-decoration no-hover-text rounded border border-[var(--primary)] bg-[var(--primary)] px-4 py-2 text-2xl font-bold hover:bg-[var(--chart-1)]"
-            >
-              {t('signInLink')}
-            </Link>
-            <Link
-              href={ROUTES.signUp}
-              className="no-link-decoration rounded border px-4 py-2 text-2xl font-bold"
-            >
-              {t('signUpLink')}
-            </Link>
+            {isUserLoggedIn ? (
+              <NavLinksWrapper
+                wrapperStyles="flex items-center justify-start gap-7"
+                linkStyles="flex items-center gap-2 no-link-decoration no-hover-text rounded border border-[var(--primary)] bg-[var(--primary)] px-4 py-2 text-2xl font-bold hover:bg-[var(--chart-1)]"
+              />
+            ) : (
+              <>
+                <Link
+                  href={ROUTES.signIn}
+                  className="no-link-decoration no-hover-text rounded border border-[var(--primary)] bg-[var(--primary)] px-4 py-2 text-2xl font-bold hover:bg-[var(--chart-1)]"
+                >
+                  {t('signInLink')}
+                </Link>
+                <Link
+                  href={ROUTES.signUp}
+                  className="no-link-decoration rounded border px-4 py-2 text-2xl font-bold"
+                >
+                  {t('signUpLink')}
+                </Link>
+              </>
+            )}
           </div>
         </div>
         <Image
           width={426}
-          height={640}
+          height={594}
           src="/image/main-page.webp"
           alt="Main page welcome image"
         />

@@ -95,6 +95,7 @@ export default function RequestSection({
           setRequestHeaders={setRequestHeaders}
           requestBody={requestBody}
           setRequestBody={setRequestBody}
+          request={defaultValue}
         />
       </form>
     </section>

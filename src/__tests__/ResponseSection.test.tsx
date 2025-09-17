@@ -9,7 +9,7 @@ describe('ResponseSection content tests', () => {
   test('Page', () => {
     render(
       <NextIntlClientProvider locale="en" messages={messages}>
-        <ResponseSection response="" />
+        <ResponseSection response={null} />
       </NextIntlClientProvider>
     );
     expect(

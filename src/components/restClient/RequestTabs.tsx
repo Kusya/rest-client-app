@@ -1,15 +1,17 @@
 import { RequestHeaders } from '@/components/restClient/RequestHeaders';
-import { GeneratedCode } from '@/components/restClient/GeneratedCode';
+import { CodeGenerator } from '@/components/restClient/GeneratedCode';
 import { BodyEditor } from '@/components/restClient/BodyEditor';
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { HeaderRow } from '../types/header';
+import { RequestContent } from '../types/requestContent';
 
 interface RequestTabsProps {
   requestHeaders: HeaderRow[];
   setRequestHeaders: (value: HeaderRow[]) => void;
   requestBody: string;
   setRequestBody: (value: string) => void;
+  request?: RequestContent;
 }
 
 export const RequestTabs = ({
@@ -17,19 +19,20 @@ export const RequestTabs = ({
   setRequestHeaders,
   requestBody,
   setRequestBody,
+  request,
 }: RequestTabsProps) => {
   const t = useTranslations('RestFulClient');
 
   const tabs = [
     { key: 'HEADERS', value: 'headersTitle' },
-    { key: 'BODY', value: 'requestBodyTitle' },
-    { key: 'CODE', value: 'codeTitle' },
+    { key: 'BODY', value: 'requestBody.Title' },
+    { key: 'CODE', value: 'code.Title' },
   ];
   const [activeTab, setActiveTab] = useState<string>('HEADERS');
 
   return (
     <div className="w-full p-2">
-      <div className="border-line flex border-b">
+      <div className="border-card-line flex border-b">
         {tabs.map((tab) => (
           <button
             type="button"
@@ -58,7 +61,7 @@ export const RequestTabs = ({
             setRequestBody={setRequestBody}
           />
         )}
-        {activeTab === 'CODE' && <GeneratedCode />}
+        {activeTab === 'CODE' && <CodeGenerator requestContent={request} />}
       </div>
     </div>
   );

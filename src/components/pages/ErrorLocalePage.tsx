@@ -23,7 +23,6 @@ function ErrorLocalePage({
         priority={true}
         src="/image/app-error.webp"
         alt="Error page image"
-        className=""
       />
       <div className="flex flex-col items-center gap-2">
         <p className="text-8xl font-bold">500</p>

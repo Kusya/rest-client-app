@@ -6,7 +6,9 @@ import { RestClientWrapper } from '@/components/restClient/RestClientWrapper';
 import { makeRequest } from '@/app/[locale]/(workspace)/restful-client/server-actions';
 
 vi.mock('@/app/[locale]/(workspace)/restful-client/server-actions', () => ({
-  makeRequest: vi.fn().mockResolvedValue(''),
+  makeRequest: vi
+    .fn()
+    .mockResolvedValue({ status: { code: 200 }, data: 'result' }),
 }));
 
 const stableParams = {
@@ -56,9 +58,9 @@ describe('RestClientWrapper integration tests', () => {
       });
     });
 
-    expect(await screen.findByLabelText('Response Field')).toHaveTextContent(
-      ''
-    );
+    const response = await screen.findByLabelText('Response Field');
+
+    expect(response).toHaveTextContent('result');
   });
 
   test('renew response while triggering callParentFetch', async () => {

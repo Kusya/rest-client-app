@@ -4,6 +4,9 @@ import userEvent from '@testing-library/user-event';
 import type { RequestContent } from '@/components/types/requestContent';
 import { CodeGenerator } from '@/components/restClient/GeneratedCode';
 
+import messages from '../../messages/en.json';
+import { NextIntlClientProvider } from 'next-intl';
+
 const mockGenerateCodeSnippet = vi.fn();
 const mockToPostmanRequest = vi.fn();
 
@@ -25,7 +28,11 @@ describe('CodeGenerator', () => {
   });
 
   test('renders initial state', () => {
-    render(<CodeGenerator />);
+    render(
+      <NextIntlClientProvider locale="en" messages={messages}>
+        <CodeGenerator />
+      </NextIntlClientProvider>
+    );
     expect(screen.getByText(/Waiting for generation/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/Select language/i)).toHaveValue('curl');
   });
@@ -34,7 +41,11 @@ describe('CodeGenerator', () => {
     mockToPostmanRequest.mockReturnValue('mock-postman-request');
     mockGenerateCodeSnippet.mockResolvedValue('mock-snippet');
 
-    render(<CodeGenerator requestContent={sampleRequest} />);
+    render(
+      <NextIntlClientProvider locale="en" messages={messages}>
+        <CodeGenerator requestContent={sampleRequest} />
+      </NextIntlClientProvider>
+    );
 
     await waitFor(() => {
       expect(mockToPostmanRequest).toHaveBeenCalledWith(sampleRequest);
@@ -52,7 +63,11 @@ describe('CodeGenerator', () => {
     mockGenerateCodeSnippet.mockResolvedValueOnce('python-snippet');
 
     const user = userEvent.setup();
-    render(<CodeGenerator requestContent={sampleRequest} />);
+    render(
+      <NextIntlClientProvider locale="en" messages={messages}>
+        <CodeGenerator requestContent={sampleRequest} />
+      </NextIntlClientProvider>
+    );
 
     await screen.findByText('curl-snippet');
 
@@ -74,7 +89,11 @@ describe('CodeGenerator', () => {
     mockToPostmanRequest.mockReturnValue('mock-postman-request');
     mockGenerateCodeSnippet.mockRejectedValue(new Error('fail'));
 
-    render(<CodeGenerator requestContent={sampleRequest} />);
+    render(
+      <NextIntlClientProvider locale="en" messages={messages}>
+        <CodeGenerator requestContent={sampleRequest} />
+      </NextIntlClientProvider>
+    );
 
     await waitFor(() => {
       expect(

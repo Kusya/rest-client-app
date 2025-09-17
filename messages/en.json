@@ -111,9 +111,9 @@
     "headersValue": "Value",
     "code": {
       "Title": "Generated code",
-      "waiting": "⏳ Waiting for generation...",
+      "waiting": "Waiting for generation...",
       "selectLang": "Select language:",
-      "failed": "❌ Failed to generate snippet."
+      "failed": "Failed to generate snippet."
     },
     "requestBody": {
       "Title": "Body",

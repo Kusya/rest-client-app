@@ -62,7 +62,7 @@ export const CodeGenerator = ({ requestContent }: CodeGeneratorProps) => {
         ))}
       </select>
       <div className="mt-2">
-        <pre className="p-1">
+        <pre className="max-h-60 overflow-auto p-1">
           <code aria-label="codeGeneratorField">{snippet}</code>
         </pre>
       </div>

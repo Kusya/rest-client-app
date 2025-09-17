@@ -7,6 +7,7 @@ import { notFound } from 'next/navigation';
 import { createClient } from '@/utils/supabase/server';
 import Footer from '@/components/Footer';
 import HeaderWrapper from '@/components/HeaderWrapper';
+import { AuthProvider } from '@/context/AuthContext';
 
 type LocalLayoutProps = {
   children: React.ReactNode;
@@ -71,11 +72,13 @@ export default async function LocalLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <NextIntlClientProvider>
-          <div className="flex min-h-[100vh] flex-col pt-[92px]" id="root">
-            <HeaderWrapper initialSession={session} />
-            <main className="flex-1">{children}</main>
-            <Footer />
-          </div>
+          <AuthProvider initialSession={session}>
+            <div className="flex min-h-[100vh] flex-col pt-[92px]" id="root">
+              <HeaderWrapper />
+              <main className="flex-1">{children}</main>
+              <Footer />
+            </div>
+          </AuthProvider>
         </NextIntlClientProvider>
       </body>
     </html>

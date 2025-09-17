@@ -22,14 +22,21 @@ export async function makeRequest({
     options.body = body;
   }
 
-  const res = await fetch(url, options);
-  if (!res.ok) {
-    throw new Error(`Request failed with status ${res.status}`);
-  }
-  const contentType = res.headers.get('content-type') || '';
+  try {
+    const res = await fetch(url, options);
 
-  if (contentType.includes('application/json')) {
-    return JSON.stringify(await res.json(), null, 2);
+    const contentType = res.headers.get('content-type') || '';
+    const status = { code: res.status, text: res.statusText };
+
+    const data = contentType.includes('application/json')
+      ? JSON.stringify(await res.json(), null, 2)
+      : await res.text();
+
+    return { status, data };
+  } catch (err) {
+    return {
+      status: { code: 502, text: 'Bad Gateway' },
+      error: err?.message || 'Unknown error',
+    };
   }
-  return await res.text();
 }

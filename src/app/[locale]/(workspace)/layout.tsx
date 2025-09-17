@@ -13,7 +13,7 @@ export default function WorkspaceLayout({ children }: PropsWithChildren) {
   ];
 
   return (
-    <div className="flex h-[80vh] w-full">
+    <div className="flex h-[82vh] w-full">
       <aside className="bg-menu h-full w-2xs p-5">
         <nav>
           <ul className="flex flex-col gap-5">

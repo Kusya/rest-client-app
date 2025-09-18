@@ -4,6 +4,8 @@ import type {
   RequestContent,
   RequestMetrics,
 } from '@/components/types/requestContent';
+import { Variable } from '@/components/variables/VariablesEditor';
+import { applyVariables } from '@/utils/applyVariables';
 import { createClient } from '@/utils/supabase/server';
 
 export interface MakeRequestResult {
@@ -20,7 +22,8 @@ export interface ResponseContent {
 const addRecordInDatabase = async (
   metric: RequestMetrics,
   req: RequestContent,
-  status: string
+  status: string,
+  variables: Variable
 ) => {
   const supabase = await createClient();
   const {
@@ -42,7 +45,9 @@ const addRecordInDatabase = async (
       endpoint: metric.fullRequestPath,
       request_headers: req.headers,
       request_body: req.body || null,
-      request_query_params: Object.fromEntries(new URL(req.url).searchParams),
+      request_query_params: Object.fromEntries(
+        new URL(applyVariables(req.url, variables)).searchParams
+      ),
     };
 
     const { error } = await supabase
@@ -57,25 +62,36 @@ const addRecordInDatabase = async (
   }
 };
 
-const requestOptions = ({ method, headers, body }: RequestContent) => {
+const requestOptions = (
+  { method, headers, body }: RequestContent,
+  variables: Variable
+) => {
   const headersObj: Record<string, string> = {};
   headers.forEach((row) => {
-    headersObj[row.key] = row.value;
+    headersObj[applyVariables(row.key, variables)] = applyVariables(
+      row.value,
+      variables
+    );
   });
   const options: RequestInit = { method, headers: headersObj };
   if (body && method !== 'GET' && method !== 'HEAD') {
-    options.body = body;
+    options.body = applyVariables(body, variables);
   }
   return options;
 };
 
-export async function makeRequest(req: RequestContent, path: string) {
+export async function makeRequest(
+  req: RequestContent,
+  path: string,
+  variables: Variable
+) {
   //): Promise<MakeRequestResult>
+  const url = applyVariables(req.url, variables);
   const requestTimestamp = new Date().toISOString();
   const startTime = performance.now();
-  const options = requestOptions(req);
+  const options = requestOptions(req, variables);
   try {
-    const res = await fetch(req.url, options);
+    const res = await fetch(url, options);
 
     const endTime = performance.now();
     const durationMs = endTime - startTime;
@@ -97,7 +113,7 @@ export async function makeRequest(req: RequestContent, path: string) {
       fullRequestPath: path.toString(),
     };
 
-    addRecordInDatabase(metrics, req, status.code.toString());
+    addRecordInDatabase(metrics, req, status.code.toString(), variables);
     return { status, data };
   } catch (err) {
     const endTime = performance.now();
@@ -111,7 +127,7 @@ export async function makeRequest(req: RequestContent, path: string) {
       fullRequestPath: path.toString(),
     };
 
-    addRecordInDatabase(metrics, req, err.code.toString());
+    addRecordInDatabase(metrics, req, err.code.toString(), variables);
 
     return {
       status: { code: 502, text: 'Bad Gateway' },

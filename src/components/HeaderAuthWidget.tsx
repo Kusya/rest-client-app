@@ -1,24 +1,26 @@
 import { ROUTES } from '@/config/routes';
-import { Link } from '@/i18n/navigation';
+import { Link, useRouter } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
-import { Session } from '@supabase/supabase-js';
+import { useAuth } from '@/context/AuthContext';
+import { createClient } from '@/utils/supabase/client';
 
-function HeaderAuthWidget({
-  session,
-  onSignOut,
-}: {
-  session: Session | null;
-  onSignOut: VoidFunction;
-}) {
+function HeaderAuthWidget() {
   const t = useTranslations('Header');
+  const session = useAuth();
+  const router = useRouter();
 
+  const handleSignOut = async () => {
+    const supabase = createClient();
+    await supabase.auth.signOut();
+    router.push(ROUTES.home);
+  };
   return (
     <div>
       {session ? (
         <div className="flex items-center gap-4">
           <span className="text-sm">{session.user?.email}</span>
           <button
-            onClick={onSignOut}
+            onClick={handleSignOut}
             className="no-hover-text no-link-decoration bg-primary border-primary cursor-pointer rounded-md border px-3 py-1 transition-all duration-300 ease-in-out hover:bg-[var(--chart-1)]"
           >
             {t('signOutButton')}

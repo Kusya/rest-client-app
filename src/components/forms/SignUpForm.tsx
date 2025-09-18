@@ -50,7 +50,7 @@ export const SignUpForm = () => {
     if (error) {
       setError(error.message);
     } else {
-      router.push('/verify-email');
+      router.push(ROUTES.verifyEmail);
     }
     setIsLoading(false);
   });

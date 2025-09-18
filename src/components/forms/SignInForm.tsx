@@ -43,7 +43,7 @@ export const SignInForm = () => {
     if (error) {
       setError(error.message);
     } else {
-      router.push('/restful-client');
+      router.push(ROUTES.restfulClient);
     }
     setIsLoading(false);
   });

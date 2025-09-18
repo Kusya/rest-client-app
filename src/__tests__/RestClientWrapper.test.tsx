@@ -97,6 +97,9 @@ describe('RestClientWrapper integration tests', () => {
       );
     });
 
+    expect(
+      screen.getByRole('heading', { name: 'Response' })
+    ).toBeInTheDocument();
     const response = await screen.findByLabelText('Response Field');
 
     expect(response).toHaveTextContent('result');

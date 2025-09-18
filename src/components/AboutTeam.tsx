@@ -13,18 +13,18 @@ function AboutTeam() {
       github: t('kusya.github'),
     },
     {
-      name: t('irene.name'),
-      position: t('irene.position'),
-      src: t('irene.src'),
-      bio: t('irene.bio'),
-      github: t('irene.github'),
-    },
-    {
       name: t('mikalai.name'),
       position: t('mikalai.position'),
       src: t('mikalai.src'),
       bio: t('mikalai.bio'),
       github: t('mikalai.github'),
+    },
+    {
+      name: t('alexey.name'),
+      position: t('alexey.position'),
+      src: t('alexey.src'),
+      bio: t('alexey.bio'),
+      github: t('alexey.github'),
     },
   ];
 

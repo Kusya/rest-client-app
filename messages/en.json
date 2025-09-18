@@ -95,12 +95,12 @@
       "github": "https://github.com/Kusya",
       "bio": "After maternity leave, having previously worked as a backend developer, I decided to transition into frontend development. I am actively building a strong foundation in React to confidently tackle complex technical challenges."
     },
-    "irene": {
-      "name": "Iryna Baiko",
+    "alexey": {
+      "name": "Alexey Yakovlev",
       "position": "Frontend developer",
-      "src": "/image/avatar.webp",
-      "github": "https://github.com/irinaboiko",
-      "bio": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enimad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt culpa qui officia deserunt mollit anim id est laborum."
+      "src": "/image/alexey-avatar.webp",
+      "github": "https://github.com/montaana01",
+      "bio": "A frontend developer focused on creating modern web applications with React and other frontend technologies. I successfully completed advanced JavaScript courses and enjoy tackling full-stack projects, including building my own APIs. Create several project on native JS/TS."
     }
   },
   "RestFulClient": {

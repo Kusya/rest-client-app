@@ -96,12 +96,12 @@
       "github": "https://github.com/Kusya",
       "bio": "После декретного отпуска, имея опыт работы в качестве backend-разработчика, приняла решение сосредоточиться на frontend-направлении. Активно осваиваю React с целью формирования прочной технической базы для решения задач любой сложности."
     },
-    "irene": {
-      "name": "Iryna Baiko",
+    "alexey": {
+      "name": "Алексей Яковлев",
       "position": "Frontend developer",
-      "src": "/image/avatar.webp",
-      "github": "https://github.com/irinaboiko",
-      "bio": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enimad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt culpa qui officia deserunt mollit anim id est laborum."
+      "src": "/image/alexey-avatar.webp",
+      "github": "https://github.com/montaana01",
+      "bio": "Фронтенд-разработчик, специализирующийся на создании современных веб-приложений на React и других современных технологиях. Успешно завершил объемный курс JavaScript в The Rolling Scopes School и мне нравится работать над созданием полноценных full-stack проектов, включая создание собственных API. Создал некоторое количество приложений на нативном JS/TS."
     }
   },
   "RestFulClient": {

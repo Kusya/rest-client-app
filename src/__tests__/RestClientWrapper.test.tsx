@@ -26,6 +26,7 @@ const stableSearchParams = new URLSearchParams({
 vi.mock('next/navigation', () => ({
   useParams: () => stableParams,
   useSearchParams: () => stableSearchParams,
+  usePathname: vi.fn().mockReturnValue('/test-path/GET'),
   useRouter: () => ({
     push: vi.fn(),
     replace: vi.fn(),
@@ -45,17 +46,20 @@ describe('RestClientWrapper integration tests', () => {
         <RestClientWrapper />
       </NextIntlClientProvider>
     );
-
+    screen.getByText('Send').click();
     await waitFor(() => {
-      expect(makeRequest).toHaveBeenCalledWith({
-        url: 'https://example.com',
-        method: 'GET',
-        headers: [
-          { key: 'Content-Type', value: 'application/json' },
-          { key: 'Authorization', value: 'Bearer token' },
-        ],
-        body: '{"foo":"bar"}',
-      });
+      expect(makeRequest).toHaveBeenCalledWith(
+        {
+          url: 'https://example.com',
+          method: 'GET',
+          headers: [
+            { key: 'Content-Type', value: 'application/json' },
+            { key: 'Authorization', value: 'Bearer token' },
+          ],
+          body: '{"foo":"bar"}',
+        },
+        '/test-path/GET?Content-Type=application%2Fjson&Authorization=Bearer+token'
+      );
     });
 
     const response = await screen.findByLabelText('Response Field');
@@ -73,7 +77,7 @@ describe('RestClientWrapper integration tests', () => {
     screen.getByText('Send').click();
 
     await waitFor(() => {
-      expect(makeRequest).toHaveBeenCalledTimes(2);
+      expect(makeRequest).toHaveBeenCalledTimes(1);
     });
   });
 });

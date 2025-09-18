@@ -167,7 +167,7 @@ button.tab.active {
 }
 
 .wave {
-  @apply animate-[pulseUpDown_1s_ease-out_infinite] fill-mode-both;
+  @apply fill-mode-both animate-[pulseUpDown_1s_ease-out_infinite];
 }
 
 header {

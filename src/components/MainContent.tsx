@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import AboutTeam from './AboutTeam';
 import AboutProject from '@/components/AboutProject';
+import AboutCourse from '@/components/AboutCourse';
 import { NavLinksWrapper } from '@/components/NavLinksWrapper';
 import { useAuth } from '@/context/AuthContext';
 
@@ -55,13 +56,14 @@ function MainContent() {
         </div>
         <Image
           width={426}
-          height={594}
+          height={640}
           src="/image/main-page.webp"
           alt="Main page welcome image"
         />
       </section>
       <AboutTeam />
       <AboutProject />
+      <AboutCourse />
     </div>
   );
 }

@@ -108,6 +108,17 @@
     "description": "Perfect for experimenting with public APIs or testing your own services.",
     "technologiesTitle": "Technologies we used:"
   },
+  "AboutCourse": {
+    "title": "About the Course",
+    "forEveryoneTitle": "For Everyone",
+    "forEveryoneDescription": "Everyone can study at RS School, regardless of age, professional employment, or place of residence. However, you should have sufficient base knowledge before the program begins.",
+    "materialsTitle": "Materials",
+    "materialsDescription": "All materials are publicly available on the YouTube channel and GitHub.",
+    "freeEducationTitle": "Free Education",
+    "freeEducationDescription": "Feel the desire to share your experience and knowledge.",
+    "certificateTitle": "Certificate",
+    "certificateDescription": "After successful completion of the course, students will receive an electronic certificate."
+  },
   "RestFulClient": {
     "restClient": "REST Client",
     "apiPlaceholder": "Enter URL or past text",

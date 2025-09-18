@@ -1,18 +1,63 @@
 'use server';
 
-import { HeaderRow } from '@/components/types/header';
+import type {
+  RequestContent,
+  RequestMetrics,
+} from '@/components/types/requestContent';
+import { createClient } from '@/utils/supabase/server';
 
-export async function makeRequest({
-  url,
-  method,
-  headers,
-  body,
-}: {
-  url: string;
-  method: string;
-  headers: HeaderRow[];
-  body?: string;
-}) {
+export interface MakeRequestResult {
+  metrics: RequestMetrics;
+  data?: string;
+}
+
+export interface ResponseContent {
+  status: string;
+  error?: string;
+  code?: string;
+  text: string;
+}
+const addRecordInDatabase = async (
+  metric: RequestMetrics,
+  req: RequestContent,
+  status: string
+) => {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (user) {
+    const requestSize = req.body
+      ? new TextEncoder().encode(req.body).length
+      : 0;
+    const insertPayload = {
+      user_id: user.id,
+      duration: Math.round(metric.durationMs),
+      response_status_code: status,
+      method: req.method,
+      request_size: requestSize,
+      response_size: metric.responseSize,
+      error_details: metric.errorDetails,
+      endpoint: metric.fullRequestPath,
+      request_headers: req.headers,
+      request_body: req.body || null,
+      request_query_params: Object.fromEntries(new URL(req.url).searchParams),
+    };
+
+    const { error } = await supabase
+      .from('request_history')
+      .insert([insertPayload]);
+
+    if (error) {
+      throw Error('Error inserting request history:', error);
+    }
+  } else {
+    throw Error('No authenticated user — skipping DB insert');
+  }
+};
+
+const requestOptions = ({ method, headers, body }: RequestContent) => {
   const headersObj: Record<string, string> = {};
   headers.forEach((row) => {
     headersObj[row.key] = row.value;
@@ -21,9 +66,19 @@ export async function makeRequest({
   if (body && method !== 'GET' && method !== 'HEAD') {
     options.body = body;
   }
+  return options;
+};
 
+export async function makeRequest(req: RequestContent, path: string) {
+  //): Promise<MakeRequestResult>
+  const requestTimestamp = new Date().toISOString();
+  const startTime = performance.now();
+  const options = requestOptions(req);
   try {
-    const res = await fetch(url, options);
+    const res = await fetch(req.url, options);
+
+    const endTime = performance.now();
+    const durationMs = endTime - startTime;
 
     const contentType = res.headers.get('content-type') || '';
     const status = { code: res.status, text: res.statusText };
@@ -31,9 +86,33 @@ export async function makeRequest({
     const data = contentType.includes('application/json')
       ? JSON.stringify(await res.json(), null, 2)
       : await res.text();
+    const responseSize = new TextEncoder().encode(data).length;
 
+    const metrics: RequestMetrics = {
+      request: req,
+      requestTimestamp,
+      responseSize,
+      statusCode: res.status,
+      durationMs,
+      fullRequestPath: path.toString(),
+    };
+
+    addRecordInDatabase(metrics, req, status.code.toString());
     return { status, data };
   } catch (err) {
+    const endTime = performance.now();
+    const durationMs = endTime - startTime;
+    const metrics: RequestMetrics = {
+      request: req,
+      requestTimestamp,
+      statusCode: err.status,
+      durationMs,
+      errorDetails: err instanceof Error ? err.message : String(err),
+      fullRequestPath: path.toString(),
+    };
+
+    addRecordInDatabase(metrics, req, err.code.toString());
+
     return {
       status: { code: 502, text: 'Bad Gateway' },
       error: err?.message || 'Unknown error',

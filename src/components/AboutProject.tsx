@@ -19,7 +19,7 @@ export default function AboutProject() {
       <div className="rounded-2xl p-8 text-center shadow-xl transition hover:shadow-2xl">
         <div className="mb-6 flex justify-center">
           <div className="rounded-full bg-indigo-100 p-4">
-            <Globe className="h-10 w-10 text-indigo-600" />
+            <Globe className="text-primary h-10 w-10" />
           </div>
         </div>
         <h2 className="mb-4 text-3xl font-bold">{t('title')}</h2>

@@ -36,7 +36,7 @@ function AboutTeam() {
           <Link
             key={index}
             href={member.github}
-            className="no-link-decoration no-hover-text flex max-w-3xl cursor-pointer gap-7 p-5 shadow-md transition-transform duration-300 hover:scale-102"
+            className="no-link-decoration no-hover-text flex max-w-2xl cursor-pointer gap-7 p-5 shadow-md transition-transform duration-300 hover:scale-102"
           >
             <div className="flex w-30 shrink-0 flex-col gap-2">
               <Image

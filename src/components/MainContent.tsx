@@ -1,10 +1,9 @@
-'use client';
-
 import { ROUTES } from '@/config/routes';
 import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import AboutTeam from './AboutTeam';
+import AboutProject from '@/components/AboutProject';
 import { NavLinksWrapper } from '@/components/NavLinksWrapper';
 import { useAuth } from '@/context/AuthContext';
 
@@ -62,6 +61,7 @@ function MainContent() {
         />
       </section>
       <AboutTeam />
+      <AboutProject />
     </div>
   );
 }

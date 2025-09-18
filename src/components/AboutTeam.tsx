@@ -31,12 +31,12 @@ function AboutTeam() {
   return (
     <section className="flex w-full flex-col justify-between gap-5 px-25 py-10">
       <h2 className="mb-4 max-w-2xl text-4xl font-bold">{t('title')}</h2>
-      <div className="flex max-w-5xl flex-col gap-10">
+      <div className="flex flex-row flex-wrap justify-center gap-10">
         {team.map((member, index) => (
           <Link
             key={index}
             href={member.github}
-            className="no-link-decoration no-hover-text flex cursor-pointer gap-7 p-5 shadow-md transition-transform duration-300 hover:scale-102"
+            className="no-link-decoration no-hover-text flex max-w-3xl cursor-pointer gap-7 p-5 shadow-md transition-transform duration-300 hover:scale-102"
           >
             <div className="flex w-30 shrink-0 flex-col gap-2">
               <Image

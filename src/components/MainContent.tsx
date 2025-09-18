@@ -1,3 +1,5 @@
+'use client';
+
 import { ROUTES } from '@/config/routes';
 import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';

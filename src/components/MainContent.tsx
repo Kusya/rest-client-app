@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import AboutTeam from './AboutTeam';
 import AboutProject from '@/components/AboutProject';
+import AboutCourse from '@/components/AboutCourse';
 
 function MainContent() {
   const t = useTranslations('MainPage');
@@ -43,6 +44,7 @@ function MainContent() {
       </section>
       <AboutTeam />
       <AboutProject />
+      <AboutCourse />
     </div>
   );
 }

@@ -11,6 +11,7 @@ import {
 } from 'react';
 import { createClient } from '@/utils/supabase/client';
 import { useRouter } from '@/i18n/navigation';
+import { ROUTES } from '@/config/routes';
 
 const AuthContext = createContext<Session | null>(null);
 
@@ -47,7 +48,7 @@ export function AuthProvider({
         if (!currentSession && sessionRef.current) {
           console.log('Token was expired or deleted!');
           await supabase.auth.signOut();
-          router.push('/');
+          router.push(ROUTES.home);
           return;
         }
         if (currentSession?.expires_at) {
@@ -55,7 +56,7 @@ export function AuthProvider({
           if (now >= currentSession.expires_at) {
             console.log('Token was expired!');
             await supabase.auth.signOut();
-            router.push('/');
+            router.push(ROUTES.home);
             return;
           }
         }

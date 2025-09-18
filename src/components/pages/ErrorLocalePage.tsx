@@ -3,13 +3,13 @@ import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { useEffect } from 'react';
 
-function ErrorLocalePage({
+const ErrorLocalePage = ({
   error,
   reset,
 }: {
   error: Error & { digest?: string };
   reset: () => void;
-}) {
+}) => {
   const t = useTranslations('ErrorPage');
   useEffect(() => {
     console.error(error);
@@ -31,6 +31,6 @@ function ErrorLocalePage({
       </div>
     </div>
   );
-}
+};
 
 export default ErrorLocalePage;

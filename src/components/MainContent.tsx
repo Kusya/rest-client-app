@@ -3,6 +3,7 @@ import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import AboutTeam from './AboutTeam';
+import AboutProject from '@/components/AboutProject';
 
 function MainContent() {
   const t = useTranslations('MainPage');
@@ -41,6 +42,7 @@ function MainContent() {
         />
       </section>
       <AboutTeam />
+      <AboutProject />
     </div>
   );
 }

@@ -77,7 +77,6 @@
     "haveAccount": "Already have an account?",
     "signIn": "Sign in"
   },
-
   "AboutTeam": {
     "title": "About team",
     "mikalai": {
@@ -101,6 +100,12 @@
       "github": "https://github.com/montaana01",
       "bio": "A frontend developer focused on creating modern web applications with React and other frontend technologies. I successfully completed advanced JavaScript courses and enjoy tackling full-stack projects, including building my own APIs. Create several project on native JS/TS."
     }
+  },
+  "AboutProject": {
+    "title": "About the Project",
+    "bio": "Our REST Client is built to make working with APIs simple and intuitive. Forget about manually crafting requests — the app gives you a clean interface to send queries, check responses, and explore endpoints with ease. You can easily see the history of requests, because the data is tied to your account, and also set your own variables",
+    "description": "Perfect for experimenting with public APIs or testing your own services.",
+    "technologiesTitle": "Technologies we used:"
   },
   "RestFulClient": {
     "restClient": "REST Client",

@@ -10,16 +10,16 @@ function MainContent() {
 
   return (
     <div className="flex w-full flex-col items-center">
-      <section className="flex w-full justify-between bg-[url('/bg-welcome.svg')] bg-cover bg-center bg-no-repeat px-25 py-10">
-        <div className="flex flex-col gap-10">
-          <h1 className="accent-word max-w-2xl text-6xl leading-tight font-bold">
+      <section className="flex w-full flex-col items-center justify-between bg-[url('/bg-welcome.svg')] bg-cover bg-center bg-no-repeat px-6 py-10 md:flex-row md:px-25">
+        <div className="flex max-w-2xl flex-col gap-10 text-center md:text-left">
+          <h1 className="accent-word text-4xl leading-tight font-bold sm:text-5xl md:text-6xl">
             {t.rich('welcomeHeading', {
               span: (chunk) => (
                 <span className="color-[var(--accent)]">{chunk}</span>
               ),
             })}
           </h1>
-          <div className="flex items-center justify-start gap-7">
+          <div className="flex flex-col items-center justify-start gap-5 sm:flex-row">
             <Link
               href={ROUTES.signIn}
               className="no-link-decoration no-hover-text rounded border border-[var(--primary)] bg-[var(--primary)] px-4 py-2 text-2xl font-bold hover:bg-[var(--chart-1)]"

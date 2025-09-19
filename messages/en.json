@@ -146,7 +146,18 @@
     "noVariables": "No variables, please create your first variable."
   },
   "History": {
-    "title": "History"
+    "title": "History",
+    "emptyHistoryTitle": "You haven't executed any requests yet, try this:",
+    "restClientLink": "Restful client",
+    "thead": {
+      "method": "Method",
+      "date": "Date",
+      "status": "Status",
+      "endpoint": "Endpoint",
+      "duration": "Duration",
+      "size": "Size",
+      "timestamp": "Timestamp"
+    }
   },
   "ErrorPage": {
     "title": "Internal Server Error",

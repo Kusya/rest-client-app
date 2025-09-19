@@ -131,5 +131,9 @@
   },
   "History": {
     "title": "History"
+  },
+  "ErrorPage": {
+    "title": "Internal Server Error",
+    "resetButton": "Try again"
   }
 }

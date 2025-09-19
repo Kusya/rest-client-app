@@ -12,14 +12,14 @@ const ErrorLocalePage = ({
 }) => {
   const t = useTranslations('ErrorPage');
   useEffect(() => {
-    console.error(error);
+    console.error(error.message);
   }, [error]);
 
   return (
     <div className="flex w-full flex-col items-center justify-center gap-5 pt-[92px]">
       <Image
         width={350}
-        height={400}
+        height={388}
         priority={true}
         src="/image/app-error.webp"
         alt="Error page image"

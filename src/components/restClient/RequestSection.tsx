@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { HeaderRow } from '../types/header';
 import { RequestContent } from '../types/requestContent';
+import { applyVariablesOnCLient } from '@/utils/applyVariablesOnClient';
 
 interface RequestSectionProps {
   callParentFetch: (request: RequestContent) => void;
@@ -54,9 +55,12 @@ export default function RequestSection({
 
     const req: RequestContent = {
       method: method,
-      url: requestUrl,
-      headers: requestHeaders,
-      body: requestBody,
+      url: applyVariablesOnCLient(requestUrl),
+      headers: requestHeaders.map(({ key, value }) => ({
+        key: applyVariablesOnCLient(key),
+        value: applyVariablesOnCLient(value),
+      })),
+      body: applyVariablesOnCLient(requestBody),
     };
     callParentFetch(req);
   };

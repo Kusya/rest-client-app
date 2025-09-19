@@ -24,7 +24,7 @@ beforeEach(() => {
 });
 
 describe('HistoryPage Component', () => {
-  it('should render title and take props into HistoryTable', async () => {
+  it('should render title and pass props into HistoryTable', async () => {
     const { getTranslations } = await import('next-intl/server');
     (getTranslations as Mock).mockResolvedValue((key: string) => {
       if (key === 'title') return 'History';
@@ -34,11 +34,15 @@ describe('HistoryPage Component', () => {
     const mockRequests = [{ id: 1, name: 'Test request' }];
     const mockError = null;
 
+    const orderMock = vi.fn().mockResolvedValue({
+      data: mockRequests,
+      error: mockError,
+    });
+    const selectMock = vi.fn().mockReturnValue({ order: orderMock });
+    const fromMock = vi.fn().mockReturnValue({ select: selectMock });
+
     const mockSupabase = {
-      from: vi.fn().mockReturnThis(),
-      select: vi
-        .fn()
-        .mockResolvedValue({ data: mockRequests, error: mockError }),
+      from: fromMock,
     } as unknown as SupabaseClient;
 
     const { createClient } = await import('@/utils/supabase/server');
@@ -58,5 +62,6 @@ describe('HistoryPage Component', () => {
       initialRequests: mockRequests,
       error: mockError,
     });
+    expect(orderMock).toHaveBeenCalledWith('created_at', { ascending: false });
   });
-});
+})

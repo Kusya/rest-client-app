@@ -19,6 +19,7 @@ export const MethodSelect = ({
         onChange={(e) => {
           sendMethodUp(e.target.value);
         }}
+        required
       >
         {METHODS.map((method) => (
           <option key={method} value={method}>

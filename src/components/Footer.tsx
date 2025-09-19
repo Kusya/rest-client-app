@@ -12,7 +12,7 @@ export default function Footer() {
   const t = useTranslations('Footer');
 
   return (
-    <footer className="flex items-center justify-center gap-10 pt-4 pb-6">
+    <footer className="flex flex-wrap items-center justify-center gap-10 pt-4 pb-6">
       <Link href={'https://rs.school/courses/reactjs'}>
         <RssLogo className="h-7 w-7 rounded-full border-2 border-white" />
       </Link>

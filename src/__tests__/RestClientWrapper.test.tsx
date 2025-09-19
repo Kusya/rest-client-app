@@ -3,7 +3,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import messages from '../../messages/en.json';
 import RestClientWrapper from '@/components/restClient/RestClientWrapper';
-import { makeRequest } from '@/app/[locale]/(workspace)/restful-client/server-actions';
+import { sendRequest } from '@/app/[locale]/(workspace)/restful-client/server-actions';
 import { AuthProvider } from '@/context/AuthContext';
 import { Session } from '@supabase/supabase-js';
 
@@ -33,7 +33,7 @@ const mockSession: Session = {
 };
 
 vi.mock('@/app/[locale]/(workspace)/restful-client/server-actions', () => ({
-  makeRequest: vi
+  sendRequest: vi
     .fn()
     .mockResolvedValue({ status: { code: 200 }, data: 'result' }),
 }));
@@ -73,7 +73,7 @@ describe('RestClientWrapper integration tests', () => {
     vi.clearAllMocks();
   });
 
-  test('decode params and call makeRequest onMount', async () => {
+  test('decode params and call sendRequest onMount', async () => {
     render(
       <NextIntlClientProvider locale="en" messages={messages}>
         <AuthProvider initialSession={mockSession}>
@@ -83,7 +83,7 @@ describe('RestClientWrapper integration tests', () => {
     );
     screen.getByText('Send').click();
     await waitFor(() => {
-      expect(makeRequest).toHaveBeenCalledWith(
+      expect(sendRequest).toHaveBeenCalledWith(
         {
           url: 'https://example.com',
           method: 'GET',
@@ -117,7 +117,7 @@ describe('RestClientWrapper integration tests', () => {
     screen.getByText('Send').click();
 
     await waitFor(() => {
-      expect(makeRequest).toHaveBeenCalledTimes(1);
+      expect(sendRequest).toHaveBeenCalledTimes(1);
     });
   });
 });

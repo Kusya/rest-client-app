@@ -1,3 +1,4 @@
+import { LoadingSkeleton } from '@/components/LoadingSkeleton';
 import { ROUTES } from '@/config/routes';
 import { redirect } from '@/i18n/navigation';
 import { getLocale } from 'next-intl/server';
@@ -6,7 +7,7 @@ import dynamic from 'next/dynamic';
 const VariablesPage = dynamic(
   () => import('@/components/variables/VariablesPage'),
   {
-    loading: () => <p>Loading...</p>,
+    loading: () => <LoadingSkeleton />,
   }
 );
 

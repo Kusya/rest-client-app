@@ -151,5 +151,8 @@
   "ErrorPage": {
     "title": "Internal Server Error",
     "resetButton": "Try again"
+  },
+  "Loading": {
+    "title": "Loading"
   }
 }

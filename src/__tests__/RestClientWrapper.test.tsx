@@ -2,7 +2,7 @@ import { describe, test, expect, vi, beforeEach } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import messages from '../../messages/en.json';
-import { RestClientWrapper } from '@/components/restClient/RestClientWrapper';
+import RestClientWrapper from '@/components/restClient/RestClientWrapper';
 import { makeRequest } from '@/app/[locale]/(workspace)/restful-client/server-actions';
 import { AuthProvider } from '@/context/AuthContext';
 import { Session } from '@supabase/supabase-js';

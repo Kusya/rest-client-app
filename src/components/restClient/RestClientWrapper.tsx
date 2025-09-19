@@ -7,7 +7,7 @@ import { useTranslations } from 'next-intl';
 import { useCallback, useEffect, useState } from 'react';
 import { RequestContent } from '../types/requestContent';
 import { HeaderRow } from '../types/header';
-import { makeRequest } from '@/app/[locale]/(workspace)/restful-client/server-actions';
+import { sendRequest } from '@/app/[locale]/(workspace)/restful-client/server-actions';
 
 export type ResponseResult = {
   status: { code: number; text: string };
@@ -65,7 +65,7 @@ export default function RestClientWrapper() {
         const fullPath = `${pathname}${
           searchParams.toString() ? `?${searchParams.toString()}` : ''
         }`;
-        const res = await makeRequest(request, fullPath);
+        const res = await sendRequest(request, fullPath);
         setResponse(res);
       }
     } catch (err) {

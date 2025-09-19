@@ -69,8 +69,8 @@ const requestOptions = ({ method, headers, body }: RequestContent) => {
   return options;
 };
 
-export async function makeRequest(req: RequestContent, path: string) {
-  //): Promise<MakeRequestResult>
+export async function sendRequest(req: RequestContent, path: string) {
+  //): Promise<SendRequestResult>
   const requestTimestamp = new Date().toISOString();
   const startTime = performance.now();
   const options = requestOptions(req);
@@ -97,7 +97,7 @@ export async function makeRequest(req: RequestContent, path: string) {
       fullRequestPath: path.toString(),
     };
 
-    addRecordInDatabase(metrics, req, status.code.toString());
+    await addRecordInDatabase(metrics, req, status.code.toString());
     return { status, data };
   } catch (err) {
     const endTime = performance.now();
@@ -111,11 +111,15 @@ export async function makeRequest(req: RequestContent, path: string) {
       fullRequestPath: path.toString(),
     };
 
-    addRecordInDatabase(metrics, req, err.code.toString());
+    await addRecordInDatabase(
+      metrics,
+      req,
+      String((err as { code?: unknown }).code ?? '')
+    );
 
     return {
       status: { code: 502, text: 'Bad Gateway' },
-      error: err?.message || 'Unknown error',
+      error: err instanceof Error ? err.message : 'Unknown error',
     };
   }
 }

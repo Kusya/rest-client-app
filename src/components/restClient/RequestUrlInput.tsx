@@ -19,6 +19,7 @@ export const RequestUrlInput = ({
         name="requestUrl"
         className="request-url-input"
         placeholder={t('apiPlaceholder')}
+        required
       />
     </div>
   );

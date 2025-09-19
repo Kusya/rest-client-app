@@ -9,14 +9,10 @@ import { HeaderRow } from '../types/header';
 import { RequestContent } from '../types/requestContent';
 
 interface RequestSectionProps {
-  callParentFetch: (request: RequestContent) => void;
   defaultValue?: RequestContent;
 }
 
-export default function RequestSection({
-  callParentFetch,
-  defaultValue,
-}: RequestSectionProps) {
+export default function RequestSection({ defaultValue }: RequestSectionProps) {
   const initialRequestHeaders = [{ key: 'Cache-Control', value: 'no-cache' }];
   const t = useTranslations('RestFulClient');
   const [method, setMethod] = useState(defaultValue?.method || 'GET');
@@ -25,6 +21,7 @@ export default function RequestSection({
     defaultValue?.headers || initialRequestHeaders
   );
   const [requestBody, setRequestBody] = useState(defaultValue?.body || '');
+
   const router = useRouter();
 
   const getHeadersQuery = () => {
@@ -47,18 +44,10 @@ export default function RequestSection({
     }`;
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const newUrl = compoundEncodedUrl();
-    router.push(newUrl);
-
-    const req: RequestContent = {
-      method: method,
-      url: requestUrl,
-      headers: requestHeaders,
-      body: requestBody,
-    };
-    callParentFetch(req);
+    await router.push(newUrl);
   };
 
   useEffect(() => {

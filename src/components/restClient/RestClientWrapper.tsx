@@ -3,11 +3,11 @@ import { ResponseSection } from '@/components/restClient/ResponseSection';
 import RequestSection from '@/components/restClient/RequestSection';
 import { decodeUrlBase64 } from '@/utils/decodeUrlBase64';
 import { useParams, usePathname, useSearchParams } from 'next/navigation';
-
+import { useTranslations } from 'next-intl';
 import { useCallback, useEffect, useState } from 'react';
 import { RequestContent } from '../types/requestContent';
 import { HeaderRow } from '../types/header';
-import { makeRequest } from '@/app/[locale]/(workspace)/restful-client/server-actions';
+import { sendRequest } from '@/app/[locale]/(workspace)/restful-client/server-actions';
 
 export type ResponseResult = {
   status: { code: number; text: string };
@@ -15,7 +15,7 @@ export type ResponseResult = {
   error?: string;
 };
 
-export const RestClientWrapper = () => {
+export default function RestClientWrapper() {
   const params = useParams();
   const searchParams = useSearchParams();
   const pathname = usePathname();
@@ -24,6 +24,7 @@ export const RestClientWrapper = () => {
   );
   const [response, setResponse] = useState<ResponseResult | null>(null);
 
+  const t = useTranslations('RestFulClient');
   const getHeadersFromSearchParams = useCallback(() => {
     if (searchParams.size > 0) {
       const headersObj: HeaderRow[] = [];
@@ -57,15 +58,14 @@ export const RestClientWrapper = () => {
   useEffect(() => {
     decodeAndSetRequestPartsFromParams();
   }, [decodeAndSetRequestPartsFromParams]);
-
-  const handleSubmit = async (req?: RequestContent) => {
+  const handleSubmit = useCallback(async () => {
     try {
-      const request = req || startRequest || null;
+      const request = startRequest || null;
       if (request) {
         const fullPath = `${pathname}${
           searchParams.toString() ? `?${searchParams.toString()}` : ''
         }`;
-        const res = await makeRequest(request, fullPath);
+        const res = await sendRequest(request, fullPath);
         setResponse(res);
       }
     } catch (err) {
@@ -75,15 +75,16 @@ export const RestClientWrapper = () => {
       };
       setResponse(res);
     }
-  };
+  }, [startRequest, pathname, searchParams]);
+  useEffect(() => {
+    handleSubmit();
+  }, [handleSubmit]);
 
   return (
-    <>
-      <RequestSection
-        callParentFetch={handleSubmit}
-        defaultValue={startRequest}
-      />
+    <div className="bg-card border-card-line h-full w-full border p-4">
+      <h1 className="mb-3 text-center text-2xl">{t('restClient')}</h1>
+      <RequestSection defaultValue={startRequest} />
       <ResponseSection response={response} />
-    </>
+    </div>
   );
-};
+}

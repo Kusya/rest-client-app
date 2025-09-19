@@ -19,7 +19,7 @@ describe('RequestSection  content tests', () => {
   test('component have send button', () => {
     render(
       <NextIntlClientProvider locale="en" messages={messages}>
-        <RequestSection callParentFetch={vi.fn()} />
+        <RequestSection />
       </NextIntlClientProvider>
     );
     expect(
@@ -28,11 +28,10 @@ describe('RequestSection  content tests', () => {
   });
 
   test('call router.push and callParentFetch with correct parameters', async () => {
-    const callParentFetchMock = vi.fn();
     const user = userEvent.setup();
     render(
       <NextIntlClientProvider locale="en" messages={messages}>
-        <RequestSection callParentFetch={callParentFetchMock} />
+        <RequestSection />
       </NextIntlClientProvider>
     );
 
@@ -58,16 +57,6 @@ describe('RequestSection  content tests', () => {
       btoa('https://example.com')
     )}/${encodeURIComponent(btoa('{"foo":"bar"}'))}?Cache-Control=no-cache&Content-Type=application%2Fjson`;
     expect(pushMock).toHaveBeenCalledWith(expectedUrl);
-
-    expect(callParentFetchMock).toHaveBeenCalledWith({
-      method: 'POST',
-      url: 'https://example.com',
-      headers: [
-        { key: 'Cache-Control', value: 'no-cache' },
-        { key: 'Content-Type', value: 'application/json' },
-      ],
-      body: '{"foo":"bar"}',
-    });
   });
 
   test('fill fields from defaultValue', async () => {
@@ -80,7 +69,7 @@ describe('RequestSection  content tests', () => {
 
     render(
       <NextIntlClientProvider locale="en" messages={messages}>
-        <RequestSection callParentFetch={vi.fn()} defaultValue={defaultValue} />
+        <RequestSection defaultValue={defaultValue} />
       </NextIntlClientProvider>
     );
 

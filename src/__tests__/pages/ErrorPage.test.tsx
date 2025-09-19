@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import ErrorPage from '@/app/[locale]/error';
 import { NextIntlClientProvider } from 'next-intl';
-import enMessages from '../../messages/en.json';
+import enMessages from '../../../messages/en.json';
 
 describe('ErrorPage', () => {
   it('renders content', () => {

@@ -9,7 +9,8 @@ export default async function HistoryPage() {
   await isUserAuth(supabase);
   const { data: requests, error } = await supabase
     .from('request_history')
-    .select('*');
+    .select('*')
+    .order('created_at', { ascending: false });
 
   return (
     <div className="bg-card border-card-line w-full border p-4">

@@ -23,20 +23,4 @@ export const decodeUrlBase64 = (value: string, part: string) => {
       throw new Error(`Value in ${part} string is missing. Can't decode.`);
     }
   }
-  return '';
 };
-
-export function encodeUrlToBase64(url: string): string {
-  const encodedUrl = encodeURIComponent(url);
-
-  if (typeof window !== 'undefined' && typeof window.btoa === 'function') {
-    return btoa(encodedUrl);
-  } else if (
-    typeof Buffer !== 'undefined' &&
-    typeof Buffer.from === 'function'
-  ) {
-    return Buffer.from(encodedUrl).toString('base64');
-  } else {
-    throw new Error('Base64 encoding not supported in this environment.');
-  }
-}

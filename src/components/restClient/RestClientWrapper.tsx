@@ -8,7 +8,6 @@ import { useCallback, useEffect, useState } from 'react';
 import { RequestContent } from '../types/requestContent';
 import { HeaderRow } from '../types/header';
 import { makeRequest } from '@/app/[locale]/(workspace)/restful-client/server-actions';
-import { Variable } from '../variables/VariablesEditor';
 
 export type ResponseResult = {
   status: { code: number; text: string };
@@ -66,10 +65,7 @@ export const RestClientWrapper = () => {
         const fullPath = `${pathname}${
           searchParams.toString() ? `?${searchParams.toString()}` : ''
         }`;
-        const variables = JSON.parse(
-          localStorage.getItem('variables') || ''
-        ) as Variable;
-        const res = await makeRequest(request, fullPath, variables);
+        const res = await makeRequest(request, fullPath);
         setResponse(res);
       }
     } catch (err) {

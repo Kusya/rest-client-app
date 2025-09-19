@@ -1,13 +1,21 @@
-import { useTranslations } from 'next-intl';
-import { RestClientWrapper } from '@/components/restClient/RestClientWrapper';
+import { ROUTES } from '@/config/routes';
+import { redirect } from '@/i18n/navigation';
+import { createClient } from '@/utils/supabase/server';
+import { getLocale } from 'next-intl/server';
+import dynamic from 'next/dynamic';
+const RestClientWrapper = dynamic(
+  () => import('@/components/restClient/RestClientWrapper'),
+  {
+    loading: () => <p>Loading...</p>,
+  }
+);
+export default async function Page() {
+  const locale = await getLocale();
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
 
-export default function Page() {
-  const t = useTranslations('RestFulClient');
-
-  return (
-    <div className="bg-card border-card-line h-full w-full border p-4">
-      <h1 className="mb-3 text-center text-2xl">{t('restClient')}</h1>
-      <RestClientWrapper />
-    </div>
-  );
+  if (!user) redirect({ href: ROUTES.signIn, locale: locale });
+  return <RestClientWrapper />;
 }

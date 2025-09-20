@@ -64,4 +64,4 @@ describe('HistoryPage Component', () => {
     });
     expect(orderMock).toHaveBeenCalledWith('created_at', { ascending: false });
   });
-})
+});

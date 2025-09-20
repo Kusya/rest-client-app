@@ -37,7 +37,14 @@ export function VariablesEditor() {
   const t = useTranslations('Variables');
   const variableRef = useRef<HTMLInputElement>(null);
   const variableValueRef = useRef<HTMLInputElement>(null);
-  const [variables, setVariables] = useState<Variables>({});
+  const [variables, setVariables] = useState<Variables>(() => {
+    try {
+      const raw = localStorage.getItem('variables');
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {};
+    }
+  });
 
   useEffect(() => {
     const savedVariables = localStorage.getItem('variables');

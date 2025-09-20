@@ -1,10 +1,14 @@
-import { useTranslations } from 'next-intl';
+import dynamic from 'next/dynamic';
+import { LoadingSkeleton } from '@/components/LoadingSkeleton';
+import { createClient } from '@/utils/supabase/server';
+import { isUserAuth } from '@/utils/isUserAuth';
 
-export default function Page() {
-  const t = useTranslations('History');
-  return (
-    <div className="bg-card border-card-line w-full border p-4">
-      <h1 className="mb-3 text-center text-2xl">{t('title')}</h1>
-    </div>
-  );
+const HistoryPage = dynamic(() => import('@/components/pages/HistoryPage'), {
+  loading: () => <LoadingSkeleton />,
+});
+
+export default async function PrivatePage() {
+  const client = await createClient();
+  await isUserAuth(client);
+  return <HistoryPage />;
 }

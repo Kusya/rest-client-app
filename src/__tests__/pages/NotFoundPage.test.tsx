@@ -2,8 +2,8 @@ import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import NotFoundPage from '@/components/pages/NotFoundPage';
 import { NextIntlClientProvider } from 'next-intl';
-import enMessages from '../../messages/en.json';
-import ruMessages from '../../messages/ru.json';
+import enMessages from '../../../messages/en.json';
+import ruMessages from '../../../messages/ru.json';
 
 describe('NotFoundPage component', () => {
   it('render content with "en" locale', () => {

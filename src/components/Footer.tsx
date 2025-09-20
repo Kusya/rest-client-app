@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { RssLogo, Github } from '@/components/svgs';
 
 const githubLinkAuthors = [
-  { title: 'Irene Boyko', href: 'https://github.com/irinaboiko' },
+  { title: 'Alexey', href: 'https://github.com/montaana01' },
   { title: 'Kusya', href: 'https://github.com/Kusya' },
   { title: 'Mikalai', href: 'https://github.com/nickoff' },
 ];

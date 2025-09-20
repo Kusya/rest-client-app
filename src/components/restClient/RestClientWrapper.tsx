@@ -8,6 +8,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { RequestContent } from '../types/requestContent';
 import { HeaderRow } from '../types/header';
 import { sendRequest } from '@/app/[locale]/(workspace)/restful-client/server-actions';
+import { Variables } from '../variables/VariablesEditor';
 
 export type ResponseResult = {
   status: { code: number; text: string };
@@ -59,13 +60,24 @@ export default function RestClientWrapper() {
     decodeAndSetRequestPartsFromParams();
   }, [decodeAndSetRequestPartsFromParams]);
   const handleSubmit = useCallback(async () => {
+    let variables: Variables = {};
+
+    try {
+      const raw = localStorage.getItem('variables');
+      if (raw) {
+        variables = JSON.parse(raw);
+      }
+    } catch {
+      variables = {};
+    }
+
     try {
       const request = startRequest || null;
       if (request) {
         const fullPath = `${pathname}${
           searchParams.toString() ? `?${searchParams.toString()}` : ''
         }`;
-        const res = await sendRequest(request, fullPath);
+        const res = await sendRequest(request, fullPath, variables);
         setResponse(res);
       }
     } catch (err) {

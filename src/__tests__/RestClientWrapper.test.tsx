@@ -93,7 +93,8 @@ describe('RestClientWrapper integration tests', () => {
           ],
           body: '{"foo":"bar"}',
         },
-        '/test-path/GET?Content-Type=application%2Fjson&Authorization=Bearer+token'
+        '/test-path/GET?Content-Type=application%2Fjson&Authorization=Bearer+token',
+        expect.any(Object)
       );
     });
 

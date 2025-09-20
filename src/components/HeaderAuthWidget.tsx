@@ -17,7 +17,7 @@ function HeaderAuthWidget() {
   return (
     <div>
       {session ? (
-        <div className="items-center flex flex-wrap justify-end gap-1 sm:gap-4">
+        <div className="flex flex-wrap items-center justify-end gap-1 sm:gap-4">
           <span className="text-sm">{session.user?.email}</span>
           <button
             onClick={handleSignOut}

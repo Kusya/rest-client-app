@@ -5,7 +5,7 @@ import { memo, useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'use-intl';
 import { omit } from 'lodash';
 
-type Variable = Record<string, string>;
+export type Variables = Record<string, string>;
 interface VariableRowProps {
   keyName: string;
   value: string;
@@ -37,7 +37,7 @@ export function VariablesEditor() {
   const t = useTranslations('Variables');
   const variableRef = useRef<HTMLInputElement>(null);
   const variableValueRef = useRef<HTMLInputElement>(null);
-  const [variables, setVariables] = useState<Variable>({});
+  const [variables, setVariables] = useState<Variables>({});
 
   useEffect(() => {
     const savedVariables = localStorage.getItem('variables');

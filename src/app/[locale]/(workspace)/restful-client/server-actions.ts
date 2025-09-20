@@ -4,6 +4,8 @@ import type {
   RequestContent,
   RequestMetrics,
 } from '@/components/types/requestContent';
+import { Variables } from '@/components/variables/VariablesEditor';
+import { applyVariables } from '@/utils/applyVariables';
 import { createClient } from '@/utils/supabase/server';
 
 export interface MakeRequestResult {
@@ -69,8 +71,20 @@ const requestOptions = ({ method, headers, body }: RequestContent) => {
   return options;
 };
 
-export async function sendRequest(req: RequestContent, path: string) {
-  //): Promise<SendRequestResult>
+export async function sendRequest(
+  reqRaw: RequestContent,
+  path: string,
+  variables: Variables
+) {
+  const req = {
+    url: applyVariables(reqRaw.url, variables),
+    method: reqRaw.method,
+    headers: reqRaw.headers.map(({ key, value }) => ({
+      key: applyVariables(key, variables),
+      value: applyVariables(value, variables),
+    })),
+    body: reqRaw.body ? applyVariables(reqRaw.body, variables) : undefined,
+  };
   const requestTimestamp = new Date().toISOString();
   const startTime = performance.now();
   const options = requestOptions(req);

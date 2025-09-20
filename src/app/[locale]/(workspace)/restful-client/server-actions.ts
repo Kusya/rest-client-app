@@ -19,6 +19,11 @@ export interface ResponseContent {
   code?: string;
   text: string;
 }
+
+const preparePath = (path: string) => {
+  return path.replace(/^\/[^/]+/, '');
+};
+
 const addRecordInDatabase = async (
   metric: RequestMetrics,
   req: RequestContent,
@@ -41,10 +46,11 @@ const addRecordInDatabase = async (
       request_size: requestSize,
       response_size: metric.responseSize,
       error_details: metric.errorDetails,
-      endpoint: metric.fullRequestPath,
+      endpoint: req.url,
       request_headers: req.headers,
       request_body: req.body || null,
       request_query_params: Object.fromEntries(new URL(req.url).searchParams),
+      row_action: preparePath(metric.fullRequestPath),
     };
 
     const { error } = await supabase

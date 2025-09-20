@@ -5,7 +5,7 @@ import enMessages from '../../messages/en.json';
 import ruMessages from '../../messages/ru.json';
 import VerifyEmailPage from '@/components/pages/VerifyEmailPage';
 
-describe('NotFoundPage component', () => {
+describe('VerifyEmailPage component', () => {
   it('render content with "en" locale', () => {
     render(
       <NextIntlClientProvider locale="en" messages={enMessages}>

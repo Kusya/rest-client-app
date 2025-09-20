@@ -71,12 +71,11 @@ const requestOptions = ({ method, headers, body }: RequestContent) => {
 
 export async function makeRequest(req: RequestContent, path: string) {
   //): Promise<MakeRequestResult>
-  const url = req.url;
   const requestTimestamp = new Date().toISOString();
   const startTime = performance.now();
   const options = requestOptions(req);
   try {
-    const res = await fetch(url, options);
+    const res = await fetch(req.url, options);
 
     const endTime = performance.now();
     const durationMs = endTime - startTime;

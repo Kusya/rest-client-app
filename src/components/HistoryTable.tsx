@@ -67,8 +67,8 @@ export const HistoryTable = ({ initialRequests, error }: HistoryTableProps) => {
           {initialRequests.map((request) => (
             <tr
               key={request.id}
-              className="hover:bg-gray-50"
-              onClick={() => router.push(request.endpoint)}
+              className="transition-all hover:bg-[var(--chart-1)]"
+              onClick={() => router.push(request.row_action)}
             >
               <td className="border-b px-4 py-2">
                 <span

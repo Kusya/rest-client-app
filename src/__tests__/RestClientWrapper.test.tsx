@@ -1,5 +1,5 @@
-import { describe, test, expect, vi, beforeEach } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { describe, expect, vi, beforeEach } from 'vitest';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import messages from '../../messages/en.json';
 import RestClientWrapper from '@/components/restClient/RestClientWrapper';
@@ -72,8 +72,7 @@ describe('RestClientWrapper integration tests', () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
-
-  test('decode params and call sendRequest onMount', async () => {
+  it('decodes params and calls sendRequest when clicking Send', async () => {
     render(
       <NextIntlClientProvider locale="en" messages={messages}>
         <AuthProvider initialSession={mockSession}>
@@ -81,7 +80,9 @@ describe('RestClientWrapper integration tests', () => {
         </AuthProvider>
       </NextIntlClientProvider>
     );
-    screen.getByText('Send').click();
+
+    fireEvent.click(screen.getByRole('button', { name: /send button/i }));
+
     await waitFor(() => {
       expect(sendRequest).toHaveBeenCalledWith(
         {
@@ -93,20 +94,16 @@ describe('RestClientWrapper integration tests', () => {
           ],
           body: '{"foo":"bar"}',
         },
-        '/test-path/GET?Content-Type=application%2Fjson&Authorization=Bearer+token',
-        expect.any(Object)
+        '/restful-client/GET/aHR0cHM6Ly9leGFtcGxlLmNvbQ%3D%3D/eyJmb28iOiJiYXIifQ%3D%3D?Content-Type=application%2Fjson&Authorization=Bearer+token',
+        {}
       );
     });
-
-    expect(
-      screen.getByRole('heading', { name: 'Response' })
-    ).toBeInTheDocument();
     const response = await screen.findByLabelText('Response Field');
 
     expect(response).toHaveTextContent('result');
   });
 
-  test('renew response while triggering callParentFetch', async () => {
+  it('renew response while triggering callParentFetch', async () => {
     render(
       <NextIntlClientProvider locale="en" messages={messages}>
         <AuthProvider initialSession={mockSession}>

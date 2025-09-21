@@ -2,7 +2,7 @@
 import { ResponseSection } from '@/components/restClient/ResponseSection';
 import RequestSection from '@/components/restClient/RequestSection';
 import { decodeUrlBase64 } from '@/utils/decodeUrlBase64';
-import { useParams, usePathname, useSearchParams } from 'next/navigation';
+import { useParams, useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useCallback, useEffect, useState } from 'react';
 import { RequestContent } from '../types/requestContent';
@@ -19,13 +19,32 @@ export type ResponseResult = {
 export default function RestClientWrapper() {
   const params = useParams();
   const searchParams = useSearchParams();
-  const pathname = usePathname();
   const [startRequest, setStartRequest] = useState<RequestContent | undefined>(
     undefined
   );
   const [response, setResponse] = useState<ResponseResult | null>(null);
 
   const t = useTranslations('RestFulClient');
+
+  const getHeadersQuery = (requestHeaders: HeaderRow[]) => {
+    const query = new URLSearchParams();
+    requestHeaders.forEach((header: HeaderRow) => {
+      query.set(header.key, header.value);
+    });
+    return query;
+  };
+
+  const compoundEncodedUrl = (req: RequestContent) => {
+    const encodedUrl = encodeURIComponent(btoa(req.url));
+    const encodedBody = req.body
+      ? `/${encodeURIComponent(btoa(req.body))}`
+      : '';
+    const query = getHeadersQuery(req.headers);
+
+    return `/restful-client/${req.method}/${encodedUrl}${encodedBody}${
+      query.toString() ? `?${query.toString()}` : ''
+    }`;
+  };
   const getHeadersFromSearchParams = useCallback(() => {
     if (searchParams.size > 0) {
       const headersObj: HeaderRow[] = [];
@@ -60,43 +79,36 @@ export default function RestClientWrapper() {
     decodeAndSetRequestPartsFromParams();
   }, [decodeAndSetRequestPartsFromParams]);
 
-  const handleSubmit = useCallback(async () => {
+  const handleSend = async (request: RequestContent) => {
     let variables: Variables = {};
-
     try {
       const raw = localStorage.getItem('variables');
-      if (raw) {
-        variables = JSON.parse(raw);
-      }
+      if (raw) variables = JSON.parse(raw);
     } catch {
       variables = {};
     }
 
     try {
-      const request = startRequest || null;
-      if (request) {
-        const fullPath = `${pathname}${
-          searchParams.toString() ? `?${searchParams.toString()}` : ''
-        }`;
-        const res = await sendRequest(request, fullPath, variables);
+      const request1 = request || startRequest || null;
+      if (request1) {
+        const newUrl = compoundEncodedUrl(request1);
+
+        const res = await sendRequest(request, newUrl, variables);
         setResponse(res);
+        window.history.replaceState(null, '', newUrl);
       }
     } catch (err) {
-      const res: ResponseResult = {
+      setResponse({
         status: { code: 502, text: 'Bad Gateway' },
         error: err?.message || 'Unknown error',
-      };
-      setResponse(res);
+      });
     }
-  }, [startRequest, pathname, searchParams]);
-  useEffect(() => {
-    handleSubmit();
-  }, [handleSubmit]);
+  };
 
   return (
     <div className="bg-card border-card-line h-full w-full border p-4">
       <h1 className="mb-3 text-center text-2xl">{t('restClient')}</h1>
-      <RequestSection defaultValue={startRequest} />
+      <RequestSection defaultValue={startRequest} onSend={handleSend} />
       <ResponseSection response={response} />
     </div>
   );

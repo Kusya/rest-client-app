@@ -27,7 +27,6 @@ export default function RequestSection({
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    //const newUrl = compoundEncodedUrl();
     const request: RequestContent = {
       method,
       url: requestUrl,
@@ -35,7 +34,6 @@ export default function RequestSection({
       body: requestBody,
     };
     onSend?.(request);
-    //await router.push(newUrl);
   };
 
   useEffect(() => {

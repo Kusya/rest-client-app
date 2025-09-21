@@ -59,6 +59,7 @@ export default function RestClientWrapper() {
   useEffect(() => {
     decodeAndSetRequestPartsFromParams();
   }, [decodeAndSetRequestPartsFromParams]);
+
   const handleSubmit = useCallback(async () => {
     let variables: Variables = {};
 

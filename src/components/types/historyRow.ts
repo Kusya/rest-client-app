@@ -11,4 +11,5 @@ export type HistoryRow = {
   request_body: string;
   request_query_params: Record<string, string>;
   created_at: string;
+  row_action: string;
 };

@@ -18,7 +18,7 @@ const HeaderLogo = () => {
       />
       <div className="flex flex-col items-center justify-between uppercase">
         <p className="text-5xl font-bold">Dziki</p>
-        <strong className="text-xl font-bold">Rest client</strong>
+        <strong className="font-s font-bold sm:text-xl">Rest client</strong>
       </div>
     </Link>
   );

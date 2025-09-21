@@ -17,26 +17,26 @@ function HeaderAuthWidget() {
   return (
     <div>
       {session ? (
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center justify-end gap-1 sm:gap-4">
           <span className="text-sm">{session.user?.email}</span>
           <button
             onClick={handleSignOut}
-            className="no-hover-text no-link-decoration bg-primary border-primary cursor-pointer rounded-md border px-3 py-1 transition-all duration-300 ease-in-out hover:bg-[var(--chart-1)]"
+            className="no-hover-text no-link-decoration bg-primary border-primary flex cursor-pointer items-center gap-1 rounded-md border px-3 py-1 transition-all duration-300 ease-in-out hover:bg-[var(--chart-1)] sm:gap-2"
           >
             {t('signOutButton')}
           </button>
         </div>
       ) : (
-        <nav className="flex gap-2">
+        <nav className="xs:flex-nowrap xs:justify-between flex flex-wrap justify-end gap-1 sm:gap-2">
           <Link
             href={ROUTES.signIn}
-            className="no-hover-text no-link-decoration bg-primary border-primary cursor-pointer rounded-md border px-3 py-1 transition-all duration-300 ease-in-out hover:bg-[var(--chart-1)]"
+            className="no-hover-text no-link-decoration bg-primary border-primary flex cursor-pointer items-center gap-1 rounded-md border px-3 py-1 transition-all duration-300 ease-in-out hover:bg-[var(--chart-1)] sm:gap-2"
           >
             {t('signInLink')}
           </Link>
           <Link
             href={ROUTES.signUp}
-            className="no-link-decoration rounded-md border px-3 py-1"
+            className="no-link-decoration flex items-center gap-1 rounded-md border px-3 py-1 sm:gap-2"
           >
             {t('signUpLink')}
           </Link>

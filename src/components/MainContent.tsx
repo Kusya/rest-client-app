@@ -35,8 +35,8 @@ function MainContent() {
           <div className="flex flex-col items-center justify-start gap-5 sm:flex-row">
             {user ? (
               <NavLinksWrapper
-                wrapperStyles="flex items-center justify-start gap-7"
-                linkStyles="flex items-center gap-2 no-link-decoration no-hover-text rounded border border-[var(--primary)] bg-[var(--primary)] px-4 py-2 text-2xl font-bold hover:bg-[var(--chart-1)]"
+                wrapperStyles="flex items-center flex-wrap md:justify-start justify-center gap-7"
+                linkStyles="flex items-center gap-2 no-link-decoration no-hover-text rounded border border-[var(--primary)] bg-[var(--primary)] px-4 py-2 text-s sm:text-l md:text-2xl font-bold hover:bg-[var(--chart-1)]"
               />
             ) : (
               <>

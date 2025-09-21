@@ -54,10 +54,11 @@ const addRecordInDatabase = async (
       .insert([insertPayload]);
 
     if (error) {
-      throw Error('Error inserting request history:', error);
+      return 'Error inserting request history:' + error.message;
     }
+    return 'ok';
   } else {
-    throw Error('No authenticated user — skipping DB insert');
+    return 'No authenticated user — skipping DB insert';
   }
 };
 
@@ -113,8 +114,18 @@ export async function sendRequest(
       fullRequestPath: path.toString(),
     };
 
-    await addRecordInDatabase(metrics, req, status.code.toString());
-    return { status, data };
+    const dbResult = await addRecordInDatabase(
+      metrics,
+      req,
+      status.code.toString()
+    );
+
+    let errorToShow = '';
+    if (dbResult !== 'ok') {
+      errorToShow = dbResult;
+    }
+
+    return { status, data, error: errorToShow };
   } catch (err) {
     const endTime = performance.now();
     const durationMs = endTime - startTime;
@@ -127,15 +138,18 @@ export async function sendRequest(
       fullRequestPath: path.toString(),
     };
 
-    await addRecordInDatabase(
+    const dbResult = await addRecordInDatabase(
       metrics,
       req,
       String((err as { code?: unknown }).code ?? '')
     );
-
+    let errorToShow = err instanceof Error ? err.message : 'Unknown error';
+    if (dbResult !== 'ok') {
+      errorToShow = dbResult;
+    }
     return {
       status: { code: 502, text: 'Bad Gateway' },
-      error: err instanceof Error ? err.message : 'Unknown error',
+      error: errorToShow,
     };
   }
 }

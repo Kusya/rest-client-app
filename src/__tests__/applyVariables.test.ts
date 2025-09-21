@@ -16,23 +16,25 @@ describe('applyVariablesOnCLient', () => {
     );
   });
 
-  it('preserves unknown variables as-is', () => {
-    const input = 'Hello {{NAME}}, your token is {{TOKEN}}';
-    const result = applyVariables(input, variables);
-    expect(result).toBe('Hello {{NAME}}, your token is abc123');
-  });
-
   it('returns input unchanged if no variables are present', () => {
     const input = 'Static string with no placeholders';
     const result = applyVariables(input, variables);
     expect(result).toBe(input);
   });
 
+  it('throws on unknown variables', () => {
+    const input = 'Hello {{NAME}}, your token is {{TOKEN}}';
+    expect(() => applyVariables(input, variables)).toThrow(
+      'Missing variable: NAME'
+    );
+  });
+
   it('handles empty localStorage gracefully', () => {
     localStorage.clear();
     localStorage.setItem('variables', '');
     const input = 'Hello {{NAME}}';
-    const result = applyVariables(input, variables);
-    expect(result).toBe('Hello {{NAME}}');
+    expect(() => applyVariables(input, variables)).toThrow(
+      'Missing variable: NAME'
+    );
   });
 });

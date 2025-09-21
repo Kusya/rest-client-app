@@ -9,6 +9,7 @@ import { RequestContent } from '../types/requestContent';
 import { HeaderRow } from '../types/header';
 import { sendRequest } from '@/app/[locale]/(workspace)/restful-client/server-actions';
 import { Variables } from '../variables/VariablesEditor';
+import toast from 'react-hot-toast';
 
 export type ResponseResult = {
   status: { code: number; text: string };
@@ -84,24 +85,28 @@ export default function RestClientWrapper() {
     try {
       const raw = localStorage.getItem('variables');
       if (raw) variables = JSON.parse(raw);
-    } catch {
+    } catch (err) {
       variables = {};
+      toast.error(err.message || t('errors.variableError'));
     }
 
     try {
       const request1 = request || startRequest || null;
       if (request1) {
         const newUrl = compoundEncodedUrl(request1);
-
+        window.history.replaceState(null, '', newUrl);
         const res = await sendRequest(request, newUrl, variables);
         setResponse(res);
-        window.history.replaceState(null, '', newUrl);
+        if (res.error) {
+          toast.error(res.error);
+        }
       }
     } catch (err) {
       setResponse({
         status: { code: 502, text: 'Bad Gateway' },
-        error: err?.message || 'Unknown error',
+        error: err?.message || t('errors.unknown'),
       });
+      toast.error(err.message || t('errors.unknown'));
     }
   };
 

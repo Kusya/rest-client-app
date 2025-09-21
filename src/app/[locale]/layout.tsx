@@ -8,6 +8,7 @@ import { createClient } from '@/utils/supabase/server';
 import Footer from '@/components/Footer';
 import HeaderWrapper from '@/components/HeaderWrapper';
 import { AuthProvider } from '@/context/AuthContext';
+import { Toaster } from 'react-hot-toast';
 
 type LocalLayoutProps = {
   children: React.ReactNode;
@@ -80,6 +81,7 @@ export default async function LocalLayout({
             </div>
           </AuthProvider>
         </NextIntlClientProvider>
+        <Toaster position="top-right" reverseOrder={false} />
       </body>
     </html>
   );

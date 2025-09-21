@@ -137,7 +137,11 @@
       "Prettify": "Prettify",
       "InvalidJSON": "Invalid JSON: "
     },
-    "responseSectionTitle": "Response"
+    "responseSectionTitle": "Response",
+    "errors": {
+      "variableError": "Variable substitution error",
+      "unknown": "Unexpected error"
+    }
   },
   "Variables": {
     "pageTitle": "Variables",

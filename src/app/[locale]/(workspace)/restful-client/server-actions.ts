@@ -31,32 +31,36 @@ const addRecordInDatabase = async (
   } = await supabase.auth.getUser();
 
   if (user) {
-    const requestSize = req.body
-      ? new TextEncoder().encode(req.body).length
-      : 0;
-    const insertPayload = {
-      user_id: user.id,
-      duration: Math.round(metric.durationMs),
-      response_status_code: status,
-      method: req.method,
-      request_size: requestSize,
-      response_size: metric.responseSize,
-      error_details: metric.errorDetails,
-      endpoint: req.url,
-      request_headers: req.headers,
-      request_body: req.body || null,
-      request_query_params: Object.fromEntries(new URL(req.url).searchParams),
-      row_action: metric.fullRequestPath,
-    };
+    try {
+      const requestSize = req.body
+        ? new TextEncoder().encode(req.body).length
+        : 0;
+      const insertPayload = {
+        user_id: user.id,
+        duration: Math.round(metric.durationMs),
+        response_status_code: status,
+        method: req.method,
+        request_size: requestSize,
+        response_size: metric.responseSize,
+        error_details: metric.errorDetails,
+        endpoint: req.url,
+        request_headers: req.headers,
+        request_body: req.body || null,
+        request_query_params: Object.fromEntries(new URL(req.url).searchParams),
+        row_action: metric.fullRequestPath,
+      };
 
-    const { error } = await supabase
-      .from('request_history')
-      .insert([insertPayload]);
+      const { error } = await supabase
+        .from('request_history')
+        .insert([insertPayload]);
 
-    if (error) {
-      return 'Error inserting request history:' + error.message;
+      if (error) {
+        return 'Error inserting request history:' + error.message;
+      }
+      return 'ok';
+    } catch (err) {
+      return err instanceof Error ? err.message : 'Unknown error';
     }
-    return 'ok';
   } else {
     return 'No authenticated user — skipping DB insert';
   }
@@ -79,15 +83,23 @@ export async function sendRequest(
   path: string,
   variables: Variables
 ) {
-  const req = {
-    url: applyVariables(reqRaw.url, variables),
-    method: reqRaw.method,
-    headers: reqRaw.headers.map(({ key, value }) => ({
-      key: applyVariables(key, variables),
-      value: applyVariables(value, variables),
-    })),
-    body: reqRaw.body ? applyVariables(reqRaw.body, variables) : undefined,
-  };
+  let req;
+  try {
+    req = {
+      url: applyVariables(reqRaw.url, variables),
+      method: reqRaw.method,
+      headers: reqRaw.headers.map(({ key, value }) => ({
+        key: applyVariables(key, variables),
+        value: applyVariables(value, variables),
+      })),
+      body: reqRaw.body ? applyVariables(reqRaw.body, variables) : undefined,
+    };
+  } catch (err) {
+    return {
+      status: { code: 502, text: 'Bad Gateway' },
+      error: err.toString(),
+    };
+  }
   const requestTimestamp = new Date().toISOString();
   const startTime = performance.now();
   const options = requestOptions(req);

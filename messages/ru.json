@@ -134,13 +134,16 @@
       "selectLang": "Выберите язык для генерации:",
       "failed": "Невозможно сгенерировать код"
     },
-    "requestBodyTitle": "Тело",
     "requestBody": {
       "Title": "Тело",
       "Prettify": "Формат",
       "InvalidJSON": "Неверный JSON: "
     },
-    "responseSectionTitle": "Ответ"
+    "responseSectionTitle": "Ответ",
+    "errors": {
+      "variableError": "Ошибка замены переменных",
+      "unknown": "Чтото пошло не так. Попробуйте еще раз"
+    }
   },
   "Variables": {
     "pageTitle": "Переменный",

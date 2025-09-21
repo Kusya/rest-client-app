@@ -85,8 +85,9 @@ export default function RestClientWrapper() {
     try {
       const raw = localStorage.getItem('variables');
       if (raw) variables = JSON.parse(raw);
-    } catch {
+    } catch (err) {
       variables = {};
+      toast.error(err.message || t('errors.variableError'));
     }
 
     try {
@@ -103,9 +104,9 @@ export default function RestClientWrapper() {
     } catch (err) {
       setResponse({
         status: { code: 502, text: 'Bad Gateway' },
-        error: err?.message || 'Unknown error',
+        error: err?.message || t('errors.unknown'),
       });
-      toast.error(err.message || 'Unexpected error');
+      toast.error(err.message || t('errors.unknown'));
     }
   };
 

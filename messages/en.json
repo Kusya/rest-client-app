@@ -1,0 +1,173 @@
+{
+  "MainPage": {
+    "button": "button",
+    "inputPlaceholder": "sample input",
+    "headerTitle": "Home Page",
+    "notFoundPage": "to Page 404",
+    "signInLink": "Sign In",
+    "signUpLink": "Sign Up",
+    "welcomeHeading": "Welcome to <span>DZIKI</span> REST client!",
+    "welcomeUserHeading": "Welcome, {userName} to <span>DZIKI</span> REST client!",
+    "navRestful": "RESTful client",
+    "navVariables": "Variables",
+    "navHistory": "History"
+  },
+  "LocaleLayout": {
+    "title": "Rest Client App",
+    "description": "Created by frontendziki band"
+  },
+  "PageNotFound": {
+    "title": "Page not found",
+    "goToHomeButton": "Go back Home page"
+  },
+  "VerifyEmailPage": {
+    "title": "Please check your email and confirm your account.",
+    "openInboxTitle": "Open inbox"
+  },
+  "Header": {
+    "signInLink": "Sign In",
+    "signUpLink": "Sign Up",
+    "signOutButton": "Sign Out"
+  },
+  "Footer": {
+    "footerSign": "Created by © 2025 frontendziki",
+    "githubDescription": "authors: "
+  },
+  "SignInForm": {
+    "formTitle": "Sign In",
+    "submitButtonTitle": "Sign In",
+    "loadingButtonTitle": "Requesting...",
+    "emailLabel": "Email",
+    "emailPlaceholder": "name@example.com",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "errors": {
+      "invalidEmail": "Invalid email",
+      "requiredEmail": "Email is required",
+      "requiredPassword": "Password is required"
+    },
+    "dontHaveAccount": "Don't have an account?",
+    "signUp": "Sign up"
+  },
+  "SignUpForm": {
+    "formTitle": "Sign Up",
+    "submitButtonTitle": "Sign Up",
+    "loadingButtonTitle": "Requesting...",
+    "nameLabel": "Name",
+    "namePlaceholder": "Enter your name",
+    "emailLabel": "Email",
+    "emailPlaceholder": "name@example.com",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "passwordConfirmationLabel": "Confirm Password",
+    "passwordConfirmationPlaceholder": "Confirm your password",
+    "errors": {
+      "requiredName": "Name is required",
+      "capitalizeFirstLetter": "Name must start with an uppercase letter",
+      "invalidEmail": "Invalid email",
+      "requiredEmail": "Email is required",
+      "requiredPassword": "Password is required",
+      "min8": "Password must be at least 8 characters",
+      "letter": "At least one letter",
+      "upper": "At least one uppercase letter",
+      "digit": "At least one digit",
+      "special": "At least one special character",
+      "requiredPasswordConfirmation": "Confirm your password",
+      "passwordsMatch": "Passwords must match"
+    },
+    "haveAccount": "Already have an account?",
+    "signIn": "Sign in"
+  },
+  "AboutTeam": {
+    "title": "About team",
+    "mikalai": {
+      "name": "Mikalai Alikhnovich",
+      "position": "Frontend developer",
+      "src": "/image/mikalai-avatar.webp",
+      "github": "https://github.com/nickoff",
+      "bio": "Mikalai is a frontend developer from Belarus with a solid technical foundation and a strong commitment to continuous growth. He has successfully completed multiple training programs, consistently ranking among the top participants. Known for excellent communication skills, team collaboration, and leadership qualities, he brings responsibility and initiative to every project."
+    },
+    "kusya": {
+      "name": "Veronika Dementey",
+      "position": "TL/Frontend developer",
+      "src": "/image/tl-avatar.webp",
+      "github": "https://github.com/Kusya",
+      "bio": "After maternity leave, having previously worked as a backend developer, I decided to transition into frontend development. I am actively building a strong foundation in React to confidently tackle complex technical challenges."
+    },
+    "alexey": {
+      "name": "Alexey Yakovlev",
+      "position": "Frontend developer",
+      "src": "/image/alexey-avatar.webp",
+      "github": "https://github.com/montaana01",
+      "bio": "A frontend developer focused on creating modern web applications with React and other frontend technologies. I successfully completed advanced JavaScript courses and enjoy tackling full-stack projects, including building my own APIs. Create several project on native JS/TS."
+    }
+  },
+  "AboutProject": {
+    "title": "About the Project",
+    "bio": "Our REST Client is built to make working with APIs simple and intuitive. Forget about manually crafting requests — the app gives you a clean interface to send queries, check responses, and explore endpoints with ease. You can easily see the history of requests, because the data is tied to your account, and also set your own variables",
+    "description": "Perfect for experimenting with public APIs or testing your own services.",
+    "technologiesTitle": "Technologies we used:"
+  },
+  "AboutCourse": {
+    "title": "About the Course",
+    "forEveryoneTitle": "For Everyone",
+    "forEveryoneDescription": "Everyone can study at RS School, regardless of age, professional employment, or place of residence. However, you should have sufficient base knowledge before the program begins.",
+    "materialsTitle": "Materials",
+    "materialsDescription": "All materials are publicly available on the YouTube channel and GitHub.",
+    "freeEducationTitle": "Free Education",
+    "freeEducationDescription": "Feel the desire to share your experience and knowledge.",
+    "certificateTitle": "Certificate",
+    "certificateDescription": "After successful completion of the course, students will receive an electronic certificate."
+  },
+  "RestFulClient": {
+    "restClient": "REST Client",
+    "apiPlaceholder": "Enter URL or past text",
+    "sendBtn": "Send",
+    "headersTitle": "Headers",
+    "headersKey": "Key",
+    "headersValue": "Value",
+    "code": {
+      "Title": "Generated code",
+      "waiting": "Waiting for generation...",
+      "selectLang": "Select language:",
+      "failed": "Failed to generate snippet."
+    },
+    "requestBody": {
+      "Title": "Body",
+      "Prettify": "Prettify",
+      "InvalidJSON": "Invalid JSON: "
+    },
+    "responseSectionTitle": "Response",
+    "errors": {
+      "variableError": "Variable substitution error",
+      "unknown": "Unexpected error"
+    }
+  },
+  "Variables": {
+    "pageTitle": "Variables",
+    "variable": "Variable",
+    "variableValue": "Value",
+    "noVariables": "No variables, please create your first variable."
+  },
+  "History": {
+    "title": "History",
+    "emptyHistoryTitle": "You haven't executed any requests yet, try this:",
+    "restClientLink": "Restful client",
+    "thead": {
+      "method": "Method",
+      "date": "Date",
+      "status": "Status",
+      "endpoint": "Endpoint",
+      "duration": "Duration",
+      "size": "Size",
+      "timestamp": "Timestamp"
+    }
+  },
+  "ErrorPage": {
+    "title": "Internal Server Error",
+    "resetButton": "Try again"
+  },
+  "Loading": {
+    "title": "Loading"
+  }
+}

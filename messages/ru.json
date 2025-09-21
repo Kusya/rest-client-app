@@ -1,0 +1,175 @@
+{
+  "MainPage": {
+    "button": "Кнопка",
+    "inputPlaceholder": "Введите текст",
+    "headerTitle": "Главная страница",
+    "footerSign": "Скрафчено © frontendziki",
+    "notFoundPage": "на страницу 404",
+    "signInLink": "Войти",
+    "signUpLink": "Зарегистрироваться",
+    "welcomeHeading": "Добро пожаловать в <span>DZIKI</span> REST клиент!",
+    "welcomeUserHeading": "Добро пожаловать, {userName} в <span>DZIKI</span> REST клиент!",
+    "navRestful": "RESTful клиент",
+    "navVariables": "Переменные",
+    "navHistory": "История"
+  },
+  "LocaleLayout": {
+    "title": "Приложение Rest Client",
+    "description": "Создано командой frontendziki"
+  },
+  "PageNotFound": {
+    "title": "Страница не найдена",
+    "goToHomeButton": "Вернуться на главную страницу"
+  },
+  "VerifyEmailPage": {
+    "title": "Пожалуйста, проверьте свою электронную почту и подтвердите учетную запись.",
+    "openInboxTitle": "Открыть входящие"
+  },
+  "Header": {
+    "signInLink": "Войти",
+    "signUpLink": "Зарегистрироваться",
+    "signOutButton": "Выйти"
+  },
+  "Footer": {
+    "footerSign": "Скрафчено © 2025 frontendziki",
+    "githubDescription": "авторов: "
+  },
+  "SignInForm": {
+    "formTitle": "Войти",
+    "submitButtonTitle": "Войти",
+    "loadingButtonTitle": "Запрашиваем...",
+    "emailLabel": "Эл. почта",
+    "emailPlaceholder": "name@example.com",
+    "passwordLabel": "Пароль",
+    "passwordPlaceholder": "Введите ваш пароль",
+    "errors": {
+      "invalidEmail": "Некорректный email",
+      "requiredEmail": "Введите email",
+      "requiredPassword": "Введите пароль"
+    },
+    "dontHaveAccount": "Нет аккаунта?",
+    "signUp": "Зарегистрироваться"
+  },
+  "SignUpForm": {
+    "formTitle": "Зарегистрироваться",
+    "submitButtonTitle": "Зарегистрироваться",
+    "loadingButtonTitle": "Отправляем данные...",
+    "nameLabel": "Имя",
+    "namePlaceholder": "Введите ваше имя",
+    "emailLabel": "Эл. почта",
+    "emailPlaceholder": "name@example.com",
+    "passwordLabel": "Пароль",
+    "passwordPlaceholder": "Придумайте пароль",
+    "passwordConfirmationLabel": "Подтверждение пароля",
+    "passwordConfirmationPlaceholder": "Подтвердите пароль",
+    "errors": {
+      "requiredName": "Введите имя",
+      "capitalizeFirstLetter": "Имя должно начинаться с заглавной буквы",
+      "invalidEmail": "Некорректный email",
+      "requiredEmail": "Введите email",
+      "requiredPassword": "Введите пароль",
+      "min8": "Не менее 8 символов",
+      "letter": "Нужна хотя бы одна буква",
+      "upper": "Нужна хотя бы одна заглавная буква",
+      "digit": "Нужна хотя бы одна цифра",
+      "special": "Нужен хотя бы один спецсимвол",
+      "requiredPasswordConfirmation": "Подтвердите пароль",
+      "passwordsMatch": "Пароли должны совпадать"
+    },
+    "haveAccount": "Уже есть аккаунт?",
+    "signIn": "Войти"
+  },
+
+  "AboutTeam": {
+    "title": "О команде проекта",
+    "mikalai": {
+      "name": "Николай Олехнович",
+      "position": "Frontend developer",
+      "src": "/image/mikalai-avatar.webp",
+      "github": "https://github.com/nickoff",
+      "bio": "Николай — разработчик из Беларуси с уверенной технической базой и стремлением к постоянному развитию. Успешно завершил несколько обучающих программ, входя в число лучших участников. Обладает сильными коммуникативными навыками, умеет работать в команде, организовывать процессы и предлагать эффективные решения. Отличается ответственностью, лидерскими качествами и готовностью к новым вызовам."
+    },
+    "kusya": {
+      "name": "Вероника Дементей",
+      "position": "TL/Frontend developer",
+      "src": "/image/tl-avatar.webp",
+      "github": "https://github.com/Kusya",
+      "bio": "После декретного отпуска, имея опыт работы в качестве backend-разработчика, приняла решение сосредоточиться на frontend-направлении. Активно осваиваю React с целью формирования прочной технической базы для решения задач любой сложности."
+    },
+    "alexey": {
+      "name": "Алексей Яковлев",
+      "position": "Frontend developer",
+      "src": "/image/alexey-avatar.webp",
+      "github": "https://github.com/montaana01",
+      "bio": "Фронтенд-разработчик, специализирующийся на создании современных веб-приложений на React и других современных технологиях. Успешно завершил объемный курс JavaScript в The Rolling Scopes School и мне нравится работать над созданием полноценных full-stack проектов, включая создание собственных API. Создал некоторое количество приложений на нативном JS/TS."
+    }
+  },
+  "AboutProject": {
+    "title": "О проекте",
+    "bio": "Наш REST клиент создан для того, чтобы упростить работу с API и сделать её интуитивно понятной. Забудьте о запросах вручную - приложение дает вам чистый интерфейс для отправки запросов, проверки ответов и с легкостью изучения конечных точек. Вы сможете легко посмотреть историю запросов, потому что данные привязаны к Вашему аккаунту, а также задать собственные переменные!",
+    "description": "Идеально подходит для экспериментов с публичными API или тестированием собственных сервисов.",
+    "technologiesTitle": "Технологии, которые мы используем:"
+  },
+  "AboutCourse": {
+    "title": "О курсе",
+    "forEveryoneTitle": "Для каждого",
+    "forEveryoneDescription": "В RS школе может учиться любой желающий, независимо от возраста, профессии или места жительства. Однако перед началом программы необходимо иметь достаточные базовые знания.",
+    "materialsTitle": "Материалы",
+    "materialsDescription": "Все материалы находятся в открытом доступе на YouTube канале и GitHub.",
+    "freeEducationTitle": "Бесплатное образование",
+    "freeEducationDescription": "Почувствуйте желание поделиться своим опытом и знаниями.",
+    "certificateTitle": "Сертификат",
+    "certificateDescription": "После успешного завершения курса студенты получат электронный сертификат."
+  },
+  "RestFulClient": {
+    "restClient": "REST клиент",
+    "apiPlaceholder": "введите Api строку",
+    "sendBtn": "Отправить",
+    "headersTitle": "Заголовки",
+    "headersKey": "Ключ",
+    "headersValue": "Значение",
+    "code": {
+      "Title": "Сгенерированный код",
+      "waiting": "Ожидайте...",
+      "selectLang": "Выберите язык для генерации:",
+      "failed": "Невозможно сгенерировать код"
+    },
+    "requestBody": {
+      "Title": "Тело",
+      "Prettify": "Формат",
+      "InvalidJSON": "Неверный JSON: "
+    },
+    "responseSectionTitle": "Ответ",
+    "errors": {
+      "variableError": "Ошибка замены переменных",
+      "unknown": "Чтото пошло не так. Попробуйте еще раз"
+    }
+  },
+  "Variables": {
+    "pageTitle": "Переменный",
+    "variable": "Переменная",
+    "variableValue": "Значение",
+    "noVariables": "Нет переменных, создай свою первую переменную."
+  },
+  "History": {
+    "title": "История",
+    "emptyHistoryTitle": "Вы еще не выполнили ни одного запроса, попробуйте это:",
+    "restClientLink": "RESTful клиент",
+    "thead": {
+      "method": "Метод",
+      "date": "Дата",
+      "status": "Статус",
+      "endpoint": "Эндпоинт",
+      "duration": "Длительность",
+      "size": "Размер",
+      "timestamp": "Время"
+    }
+  },
+  "ErrorPage": {
+    "title": "Кабанчик пытался починить сервер… но не вышло.",
+    "resetButton": "Попробуй еще раз"
+  },
+  "Loading": {
+    "title": "Загрузка"
+  }
+}
